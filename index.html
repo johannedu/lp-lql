@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laquila Educação | Estruturação de Marketing e Vendas para escritórios de advocacia</title>
+<meta name="description" content="Instalamos no seu escritório o marketing e o comercial da Laquila Advogados, que fecha mais de 1.000 contratos por mês há mais de 30 meses consecutivos. Mais de 1.500 escritórios atendidos. Agende uma reunião com um especialista.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Figtree:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+.script{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;color:var(--gold);letter-spacing:0;font-stretch:normal;font-size:1.06em;padding-right:.04em}
+:root{
+  --bg:#0a0b0d; --bg-2:#111317; --bg-3:#171a1f; --line:#262a31; --line-2:#343943;
+  --ink:#f4f1ea; --muted:#a3a7b0; --dim:#6f747e;
+  --gold:#e9b44c; --gold-2:#f6d488; --gold-ink:#1a1204;
+  --light:#f4f1ea; --light-ink:#14161a; --light-muted:#5a5f69; --light-line:#dcd7cb;
+  --r:14px; --r-sm:10px; --wrap:1180px;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --display:"Archivo",system-ui,sans-serif; --text:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none;margin:0;padding:0}
+h1,h2,h3,p{margin:0}
+.wrap{width:min(100% - 48px,var(--wrap));margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-stretch:96%;letter-spacing:-.025em;line-height:1.06;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,58px)}
+h2{font-size:clamp(28px,3.4vw,44px)}
+h3{font-size:20px;letter-spacing:-.015em;line-height:1.25}
+.gold{color:var(--gold)}
+.eyebrow{font:600 12.5px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.lead{font-size:19px;color:var(--muted);max-width:56ch}
+section{padding:104px 0}
+.head{display:grid;gap:18px;max-width:760px;margin-bottom:56px}
+.head p{color:var(--muted);font-size:18px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;border:0;cursor:pointer;
+  font:600 16px/1 var(--text);color:var(--gold-ink);background:linear-gradient(180deg,var(--gold-2),var(--gold));
+  box-shadow:0 0 0 1px rgba(246,212,136,.35) inset,0 14px 34px -14px rgba(233,180,76,.65);
+  transition:transform .18s var(--ease),box-shadow .18s var(--ease),filter .18s var(--ease)}
+.btn svg{width:16px;height:16px;transition:transform .2s var(--ease)}
+.btn:hover{filter:brightness(1.06);box-shadow:0 0 0 1px rgba(246,212,136,.5) inset,0 18px 40px -14px rgba(233,180,76,.8)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{transform:scale(.97)}
+.btn--sm{height:44px;padding:0 20px;font-size:15px}
+.btn--ghost{background:transparent;color:var(--ink);box-shadow:0 0 0 1px var(--line-2) inset}
+.btn--ghost:hover{box-shadow:0 0 0 1px var(--gold) inset;filter:none}
+.btn--full{width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* top bar + nav */
+.ticker{background:var(--gold);color:var(--gold-ink);font:600 13px/1 var(--text);letter-spacing:.04em;overflow:hidden;white-space:nowrap}
+.ticker__row{display:inline-flex;gap:48px;padding:11px 24px;animation:tick 38s linear infinite}
+.ticker__row span::before{content:"◆";margin-right:48px;opacity:.55}
+@keyframes tick{to{transform:translateX(-50%)}}
+.nav{position:sticky;top:0;z-index:20;background:rgba(10,11,13,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav__in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:baseline;gap:8px;font:800 21px/1 var(--display);letter-spacing:.02em;font-stretch:110%}
+.logo small{font:500 13px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.nav__links{display:flex;gap:30px;font-size:15px;color:var(--muted)}
+.nav__links a{transition:color .15s ease}
+.nav__links a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;padding:72px 0 0;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:760px;height:760px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(233,180,76,.2),rgba(233,180,76,0) 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 20%,transparent 75%)}
+.hero__grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;align-items:start}
+.pill{display:inline-flex;justify-self:start;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;border:1px solid rgba(233,180,76,.4);background:rgba(233,180,76,.08);
+  font:600 13px/1.2 var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-2)}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(233,180,76,.2)}
+.hero__copy{display:grid;gap:26px;padding-top:14px}
+.checks{display:grid;gap:14px;margin-top:4px}
+.checks li{display:grid;grid-template-columns:24px 1fr;gap:12px;align-items:start;font-weight:500}
+.checks li::before{content:"";width:24px;height:24px;border-radius:50%;margin-top:1px;
+  background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1204' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9'/%3E%3C/svg%3E") center/16px no-repeat}
+
+/* form */
+.form{background:linear-gradient(180deg,#191c22,#121418);border:1px solid var(--line-2);border-radius:20px;padding:30px;display:grid;gap:16px;
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 0 1px rgba(233,180,76,.06)}
+.form h2{font-size:24px;letter-spacing:-.02em}
+.form > p{color:var(--muted);font-size:15px;margin-top:-8px}
+.field{display:grid;gap:7px}
+.field label{font:500 13.5px/1 var(--text);color:var(--muted)}
+.field input,.field select{height:50px;width:100%;padding:0 15px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:#0d0f12;color:var(--ink);font:400 16px/1 var(--text);
+  transition:border-color .15s ease,box-shadow .15s ease;appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23a3a7b0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5l3 3 3-3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center;background-size:12px}
+.field input::placeholder{color:var(--dim)}
+.field input:focus,.field select:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,180,76,.18)}
+.field [aria-invalid="true"]{border-color:#e5634d}
+.field__err{font-size:13px;color:#f08a78}
+.form__row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form__note{font-size:13px;color:var(--dim);text-align:center}
+.form__status{font-size:14px;color:var(--gold-2);text-align:center;min-height:1em}
+
+/* stats */
+.stats{position:relative;z-index:1;margin-top:72px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(17,19,23,.7)}
+.stats__in{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:30px 28px;border-left:1px solid var(--line);display:grid;gap:6px}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{font:800 clamp(30px,3.4vw,44px)/1 var(--display);letter-spacing:-.03em;color:var(--gold);font-stretch:100%}
+.stat span{font-size:14.5px;color:var(--muted);line-height:1.35}
+
+
+/* números: enfeites */
+.stats{position:relative;overflow:hidden;border-top:1px solid rgba(233,180,76,.28);border-bottom:1px solid rgba(233,180,76,.14);
+  background:radial-gradient(ellipse 60% 140% at 12% 0%,rgba(233,180,76,.1),transparent 60%),linear-gradient(180deg,#14161b,#0e1013)}
+.stats::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(rgba(233,180,76,.22) 1px,transparent 1.4px);background-size:22px 22px;
+  mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.stats::after{content:"";position:absolute;top:0;left:-30%;width:30%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-2),transparent);animation:sweep 6s linear infinite}
+@keyframes sweep{to{left:100%}}
+.stats__in{position:relative}
+.stat{position:relative;padding:34px 28px 32px;gap:10px;transition:background .3s ease}
+.stat::before{content:"";position:absolute;left:28px;top:-1px;width:44px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--gold-2),var(--gold));box-shadow:0 0 18px rgba(233,180,76,.7)}
+.stat:first-child::before{left:0}
+.stat:hover{background:linear-gradient(180deg,rgba(233,180,76,.07),transparent)}
+.stat__ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--gold-2);margin-bottom:6px;
+  background:linear-gradient(180deg,rgba(233,180,76,.2),rgba(233,180,76,.05));border:1px solid rgba(233,180,76,.38);box-shadow:0 8px 24px -10px rgba(233,180,76,.6)}
+.stat__ic svg{width:21px;height:21px}
+.stat b{display:flex;align-items:baseline;font-size:clamp(34px,3.8vw,52px);
+  background:linear-gradient(180deg,#fbe6b0 0%,var(--gold) 55%,#b9852a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 22px rgba(233,180,76,.28));font-variant-numeric:tabular-nums}
+.stat b span{font:inherit;color:inherit;line-height:inherit}
+.stat b i{font-style:normal;font-size:.6em;margin-right:3px;transform:translateY(-.22em)}
+.stat > span:last-child{color:#b6bac3}
+@media (prefers-reduced-motion:reduce){.stats::after{animation:none}}
+
+/* pain */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.card{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:grid;gap:12px;align-content:start;
+  transition:border-color .2s ease,transform .25s var(--ease)}
+.card:hover{border-color:rgba(233,180,76,.45);transform:translateY(-3px)}
+.card__n{font:700 14px/1 var(--display);color:var(--gold);letter-spacing:.08em}
+.card p{color:var(--muted);font-size:16px}
+.after{margin-top:56px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding:30px 34px;border-radius:var(--r);
+  border:1px solid rgba(233,180,76,.3);background:linear-gradient(90deg,rgba(233,180,76,.1),rgba(233,180,76,0))}
+.after p{font:600 clamp(19px,2vw,24px)/1.3 var(--display);letter-spacing:-.015em;max-width:30ch}
+
+/* case (light) */
+.light{background:var(--light);color:var(--light-ink)}
+.light .eyebrow{color:#9a6a0c}
+.light .head p,.light .lead{color:var(--light-muted)}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.case__big{font:800 clamp(72px,11vw,150px)/.86 var(--display);letter-spacing:-.05em;font-stretch:92%}
+.case__big small{display:block;margin-top:18px;font:600 20px/1.3 var(--text);letter-spacing:0;color:var(--light-muted)}
+.case__copy{display:grid;gap:20px}
+.skin{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skin li{background:#fbf9f4;border:1px solid var(--light-line);border-radius:var(--r);padding:28px;display:grid;gap:10px;align-content:start}
+.skin b{font:700 13px/1 var(--display);letter-spacing:.1em;color:#9a6a0c}
+.skin h3{font-size:21px}
+.skin p{color:var(--light-muted);font-size:16px}
+.flow{margin-top:32px;display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--light-line);border-radius:var(--r);overflow:hidden;background:#fbf9f4}
+.flow li{padding:22px 20px;border-left:1px solid var(--light-line);display:grid;gap:6px;position:relative}
+.flow li:first-child{border-left:0}
+.flow li b{font:700 12px/1 var(--display);letter-spacing:.1em;color:#9a6a0c}
+.flow li strong{font:700 17px/1.2 var(--display);letter-spacing:-.01em}
+.flow li span{font-size:14px;color:var(--light-muted);line-height:1.35}
+.flow li.is-ours{background:var(--light-ink);color:var(--light)}
+.flow li.is-ours span{color:#b9bcc4}
+.flow li.is-ours b{color:var(--gold)}
+.flow__key{margin-top:16px;font-size:14.5px;color:var(--light-muted);display:flex;align-items:center;gap:10px}
+.flow__key i{width:14px;height:14px;border-radius:4px;background:var(--light-ink)}
+
+
+
+/* prova no formulário */
+.form__proof{white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--muted);padding-top:14px;border-top:1px solid var(--line)}
+.form__proof b{color:var(--ink);font-weight:600}
+.form__proof i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+/* por que o resto falha */
+.vs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vs__card{border:1px solid var(--line);border-radius:var(--r);padding:28px;display:grid;gap:12px;align-content:start;background:var(--bg-2)}
+.vs__card small{font:600 12px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.vs__card p{color:var(--muted);font-size:16px}
+.vs__card p b{color:var(--ink);font-weight:600}
+.vs__ours{margin-top:18px;border-radius:20px;padding:36px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start;
+  border:1px solid rgba(233,180,76,.5);background:linear-gradient(120deg,rgba(233,180,76,.13),rgba(233,180,76,.02) 60%),var(--bg-2)}
+.vs__ours h3{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.025em;line-height:1.12}
+.vs__ours ul{display:grid;gap:16px}
+.vs__ours .mech li::before{display:none}
+.vs__ours li{display:grid;grid-template-columns:24px 1fr;gap:12px}
+.vs__ours li::before{content:"";width:24px;height:24px;border-radius:50%;margin-top:1px;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1204' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 12.5l3.2 3.2L17 9'/%3E%3C/svg%3E") center/16px no-repeat}
+.vs__ours li span{color:var(--muted)}
+.vs__ours li b{display:block;font-weight:600}
+.vs__left{display:grid;gap:26px;align-content:start}
+.vs__who{margin:0;position:relative;border-radius:16px;overflow:hidden;max-width:300px;border:1px solid rgba(233,180,76,.35)}
+.vs__who img{width:100%;height:auto;display:block;aspect-ratio:4/5;object-fit:cover;object-position:center 12%}
+.vs__who figcaption{position:absolute;left:0;right:0;bottom:0;padding:38px 18px 14px;display:grid;gap:2px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85))}
+.vs__who figcaption b{font:700 18px/1.2 var(--display)}
+.vs__who figcaption span{font-size:13.5px;color:var(--gold-2)}
+
+.vs__label{font:600 19px/1.3 var(--display);letter-spacing:-.01em;margin:0 0 18px;color:var(--ink)}
+.vs__ours{align-items:stretch}
+.vs__left .eyebrow{margin-bottom:-10px}
+.mech{display:grid;grid-auto-rows:1fr;gap:12px;counter-reset:none}
+.mech li{display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:center;padding:18px 22px;border-radius:14px;border:1px solid rgba(233,180,76,.22);background:rgba(10,11,13,.45)}
+.mech li > b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 18px/1 var(--display);background:var(--gold);color:var(--gold-ink)}
+.mech strong{display:block;font:700 20px/1.25 var(--display);letter-spacing:-.015em}
+.mech li{transition:border-color .2s ease,transform .25s var(--ease)}
+.mech li:hover{border-color:rgba(233,180,76,.6);transform:translateX(4px)}
+.mech li.mech__proof{background:linear-gradient(120deg,var(--gold-2),var(--gold));border-color:transparent;color:var(--gold-ink);box-shadow:0 18px 44px -20px rgba(233,180,76,.75)}
+.mech li.mech__proof > b{background:var(--gold-ink);color:var(--gold-2)}
+.vs__ours .mech li.mech__proof span{color:#4a3508}
+.mech span{display:block;color:var(--muted);font-size:16px;margin-top:4px}
+/* passo a passo e P.S. */
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;width:100%;max-width:980px;text-align:left;margin-top:10px}
+.next li{border:1px solid var(--line-2);border-radius:var(--r);padding:24px;background:rgba(17,19,23,.8);display:grid;gap:8px;align-content:start}
+.next li b{font:700 13px/1 var(--display);letter-spacing:.1em;color:var(--gold)}
+.next li strong{font:600 18px/1.3 var(--text)}
+.next li span{color:var(--muted);font-size:15.5px;line-height:1.5}
+.ps{max-width:720px;text-align:left;margin-top:34px;padding:28px 30px;border-left:3px solid var(--gold);background:rgba(17,19,23,.8);border-radius:0 var(--r) var(--r) 0}
+.final .ps p{font-size:17px;color:var(--ink);max-width:none;line-height:1.65}
+.final .ps p + p{margin-top:14px;color:var(--muted)}
+.ps b{color:var(--gold)}
+
+/* provas sociais */
+.proof{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.proof__video{position:relative;border-radius:20px;overflow:hidden;background:#0d0f12;border:1px solid var(--line-2);aspect-ratio:16/10;display:grid}
+.proof__video video{width:100%;height:100%;object-fit:cover;grid-area:1/1}
+.proof__prints{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.proof__print{position:relative;border-radius:20px;overflow:hidden;background:#0d0f12;border:1px solid var(--line-2);min-height:320px;display:grid}
+.proof__print img{width:100%;height:100%;object-fit:cover;object-position:top;grid-area:1/1}
+.slot{grid-area:1/1;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;color:var(--muted);font-size:14.5px;line-height:1.4;
+  background:repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 14px,transparent 14px 28px)}
+.slot b{font:600 16px/1.2 var(--text);color:var(--ink)}
+.slot code{font:500 12.5px/1 ui-monospace,Consolas,monospace;color:var(--gold-2);background:rgba(233,180,76,.1);padding:6px 9px;border-radius:6px}
+.slot__ic{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--gold-ink)}
+.slot__ic svg{width:24px;height:24px}
+.slot__ic--wa{background:#25d366;color:#04310f}
+.has-media > .slot{display:none}
+.proof__cap{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;color:var(--muted)}
+
+
+/* fotos */
+.ph{border-radius:var(--r);overflow:hidden;background:#111;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
+.ph:hover img{transform:scale(1.03)}
+.case__photos{margin-top:28px;display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+.case__photos .ph{aspect-ratio:16/10}
+.case__photos .ph:last-child{aspect-ratio:auto}
+/* depoimentos em vídeo */
+.deps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dep{position:relative;border-radius:18px;overflow:hidden;background:#0d0f12;border:1px solid var(--line-2);aspect-ratio:9/16;cursor:pointer;transition:border-color .2s ease,transform .25s var(--ease)}
+.dep:hover{border-color:rgba(233,180,76,.6);transform:translateY(-3px)}
+.dep video{width:100%;height:100%;object-fit:cover;display:block}
+.dep__play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--gold-ink);
+  box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;transition:opacity .2s ease,transform .2s var(--ease)}
+.dep__play svg{width:24px;height:24px;margin-left:3px}
+.dep:hover .dep__play{transform:scale(1.08)}
+.dep.is-playing .dep__play{opacity:0}
+.dep.is-extra{display:none}
+.deps.is-open .dep.is-extra{display:block}
+.deps__more{margin-top:28px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+/* placas */
+.plaques{margin-top:72px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.plaques__imgs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.plaques__imgs .ph{aspect-ratio:4/5}
+.plaques__copy{display:grid;gap:18px}
+.plaques__copy p{color:var(--muted);font-size:18px}
+/* evento */
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:14px}
+.mosaic .ph:nth-child(1){grid-column:span 2;grid-row:span 2}
+.mosaic .ph:nth-child(n+4){grid-column:span 2}
+
+
+/* âncora */
+.anchor{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:64px;align-items:start}
+.anchor__copy{display:grid;gap:22px;position:sticky;top:110px}
+.anchor__copy h2{font-size:clamp(30px,3.8vw,50px)}
+.anchor__rows{display:grid;gap:0;border-top:1px solid var(--light-line)}
+.anchor__rows li{display:grid;grid-template-columns:132px 1fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--light-line);align-items:start}
+.anchor__rows b{font:800 44px/1 var(--display);letter-spacing:-.04em;color:#9a6a0c;font-stretch:94%}
+.anchor__rows h3{font-size:22px;margin-bottom:8px}
+.anchor__rows p{color:var(--light-muted);font-size:17px}
+.anchor__end{margin-top:56px;border-radius:20px;background:var(--light-ink);color:var(--light);padding:38px 40px;display:flex;align-items:center;justify-content:space-between;gap:36px;flex-wrap:wrap}
+.anchor__end p{font:600 clamp(20px,2.2vw,27px)/1.3 var(--display);letter-spacing:-.02em;max-width:34ch}
+.anchor__end p span{color:var(--gold)}
+
+/* install */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.col{background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:34px;display:grid;gap:26px;align-content:start}
+.col__top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.col__top h3{font-size:28px;letter-spacing:-.025em}
+.tag{font:600 12px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(233,180,76,.4);padding:7px 11px;border-radius:999px}
+.items{display:grid;gap:22px}
+.items li{display:grid;grid-template-columns:34px 1fr;gap:16px}
+.items li > b{font:700 13px/34px var(--display);width:34px;height:34px;text-align:center;border-radius:9px;background:var(--bg-3);border:1px solid var(--line-2);color:var(--gold)}
+.items strong{font:600 17.5px/1.3 var(--text);display:block}
+.items p{color:var(--muted);font-size:15.5px;margin-top:3px}
+
+/* steps */
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:56px;align-items:start}
+.steps{display:grid;gap:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:0 0 34px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  font:700 19px/1 var(--display);background:var(--bg-2);border:1px solid var(--line-2);color:var(--gold);position:relative;z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:25.5px;top:52px;bottom:0;width:1px;background:var(--line-2)}
+.steps li:last-child{padding-bottom:0}
+.steps h3{margin-top:12px}
+.steps p{color:var(--muted);margin-top:6px;font-size:16px}
+.report{background:var(--light);color:var(--light-ink);border-radius:18px;padding:30px;display:grid;gap:20px;position:sticky;top:104px;
+  box-shadow:0 50px 90px -50px rgba(0,0,0,.95);transform:rotate(1.2deg)}
+.report__head{display:flex;justify-content:space-between;align-items:start;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--light-line)}
+.report__head span{font:600 11.5px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:#9a6a0c}
+.report__head h3{margin-top:8px;font-size:21px}
+.report__badge{font:600 12px/1 var(--text);background:var(--light-ink);color:var(--light);padding:7px 10px;border-radius:7px;white-space:nowrap}
+.report h4{margin:0 0 6px;font:700 13px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--light-muted)}
+.report p{font-size:15px;line-height:1.5}
+.tasks{display:grid;gap:8px}
+.tasks li{display:grid;grid-template-columns:18px 104px 1fr;gap:10px;align-items:center;font-size:14.5px;padding:10px 12px;border-radius:9px;background:#fbf9f4;border:1px solid var(--light-line)}
+.tasks li i{width:16px;height:16px;border-radius:5px;border:1.5px solid #b9b3a4}
+.tasks li.done i{background:#2f8f5b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8.5'/%3E%3C/svg%3E") center/12px no-repeat;border-color:#2f8f5b}
+.tasks li b{font-weight:600;color:var(--light-muted)}
+
+/* fit */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fit > div{border-radius:20px;padding:34px;display:grid;gap:20px;align-content:start}
+.fit__yes{background:#fbf9f4;border:1px solid var(--light-line)}
+.fit__no{background:transparent;border:1px dashed #c3bdaf}
+.fit ul{display:grid;gap:14px}
+.fit li{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:16.5px}
+.fit li::before{content:"";width:22px;height:22px;border-radius:50%;margin-top:2px;background:center/13px no-repeat}
+.fit__yes li::before{background-color:#2f8f5b;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8.5'/%3E%3C/svg%3E")}
+.fit__no li::before{background-color:#c9c3b6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E")}
+.fit__no{color:var(--light-muted)}
+.fit__no h3{color:var(--light-ink)}
+
+/* plans */
+.plans{display:grid;grid-template-columns:1.12fr .88fr;gap:18px;align-items:stretch}
+.plan{border-radius:22px;padding:38px;display:grid;gap:22px;align-content:start;border:1px solid var(--line);background:var(--bg-2)}
+.plan--main{border-color:rgba(233,180,76,.55);background:linear-gradient(180deg,rgba(233,180,76,.1),rgba(233,180,76,0) 45%),var(--bg-2);position:relative}
+.plan__flag{position:absolute;top:-13px;left:38px;font:700 12px/1 var(--text);letter-spacing:.1em;text-transform:uppercase;background:var(--gold);color:var(--gold-ink);padding:7px 12px;border-radius:999px}
+.plan h3{font-size:30px;letter-spacing:-.03em}
+.plan > p{color:var(--muted)}
+.plan ul{display:grid;gap:12px;padding-top:20px;border-top:1px solid var(--line)}
+.plan li{display:grid;grid-template-columns:20px 1fr;gap:12px;font-size:16px}
+.plan li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);margin:9px 0 0 6px}
+.plan__price{font:600 15px/1.4 var(--text);color:var(--gold-2)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.faq__list{display:grid;gap:12px}
+details{background:var(--bg-2);border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s ease}
+details[open]{border-color:var(--line-2)}
+summary{list-style:none;cursor:pointer;padding:22px 24px;display:flex;justify-content:space-between;gap:20px;align-items:center;font:600 17.5px/1.35 var(--text)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line-2);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23e9b44c' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M6 2.5v7M2.5 6h7'/%3E%3C/svg%3E") center/12px no-repeat;transition:transform .25s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 24px 24px;color:var(--muted);max-width:62ch}
+
+/* final */
+.final{position:relative;overflow:hidden;text-align:center;border-top:1px solid var(--line)}
+.final::before{content:"";position:absolute;left:50%;bottom:-420px;width:900px;height:700px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(233,180,76,.26),transparent 70%)}
+.final .wrap{position:relative;display:grid;gap:26px;justify-items:center}
+.final h2{font-size:clamp(32px,4.4vw,56px);max-width:18ch}
+.final p{color:var(--muted);font-size:19px;max-width:52ch}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ticker__row{animation:none}html{scroll-behavior:auto}.report{transform:none}}
+
+/* mobile bar */
+.bar{display:none}
+@media (max-width:980px){
+  section{padding:72px 0}
+  .nav__links{display:none}
+  .hero{padding-top:40px}
+  .hero__grid,.case,.how,.faq,.plans,.cols,.fit,.proof,.vs,.vs__ours,.next,.plaques,.case__photos,.anchor,.skin{grid-template-columns:1fr;gap:36px}
+  .skin{gap:12px;margin-top:36px}
+  .anchor__copy{position:static}
+  .case__photos{gap:16px}
+  .case__photos .ph:last-child{aspect-ratio:16/10}
+  .deps{grid-template-columns:repeat(2,1fr);gap:12px}
+  .mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:10px}
+  .plaques{margin-top:48px}
+  .vs,.next{gap:16px}
+  .after,.anchor__end{flex-direction:column;justify-content:center;text-align:center}
+  .after p,.anchor__end p{max-width:none}
+  .vs__ours{gap:24px;padding:26px}
+  .cols,.fit,.plans,.proof{gap:16px}
+  .stats{margin-top:48px}
+  .stats__in{grid-template-columns:1fr 1fr}
+  .stat{padding:22px 18px}
+  .stat:nth-child(odd){border-left:0;padding-left:0}
+  .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow li{border-left:0;border-top:1px solid var(--light-line)}
+  .flow li:nth-child(-n+2){border-top:0}
+  .flow li:nth-child(even){border-left:1px solid var(--light-line)}
+  .report{position:static;transform:none}
+  .head{margin-bottom:36px}
+}
+@media (max-width:640px){
+  body{font-size:16px;padding-bottom:76px}
+  .wrap{width:min(100% - 36px,var(--wrap))}
+  .cards{grid-template-columns:1fr}
+  .form{padding:22px}
+  .form__row{grid-template-columns:1fr}
+  .col,.plan,.fit > div{padding:24px}
+  .after{padding:24px}
+  .after .btn{width:100%}
+  .nav .btn{display:none}
+  .tasks li{grid-template-columns:18px 104px 1fr;font-size:14px}
+  .bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:rgba(10,11,13,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+    transform:translateY(110%);transition:transform .3s var(--ease)}
+  .bar.on{transform:none}
+}
+
+/* ===== celular: menos texto, fotos sem corte ===== */
+.ph img{object-position:center 28%}
+@media (max-width:640px){
+  section{padding:56px 0}
+  h1{font-size:31px}
+  h2{font-size:25px}
+  .head{gap:12px;margin-bottom:24px}
+  .head p,.hero .lead,.case .lead,.plaques__copy p,.plan > p:not(.plan__price),.final .wrap > p{display:none}
+  .hero__copy{gap:18px}
+  .checks{gap:10px;font-size:15px}
+  .stats{margin-top:36px}
+  .stat{padding:22px 14px 18px}
+  .stat::before{left:14px;width:30px}
+  .stat:nth-child(odd)::before{left:0}
+  .stat__ic{width:34px;height:34px;border-radius:10px;margin-bottom:2px}
+  .stat__ic svg{width:17px;height:17px}
+  .stat b{font-size:30px}
+  .stat span{font-size:13px}
+  /* dores: só número e título */
+  .cards{gap:10px}
+  .card{padding:16px 18px;grid-template-columns:auto 1fr;align-items:center;gap:14px}
+  .card p{display:none}
+  .card h3{font-size:16.5px}
+  .after{margin-top:24px;gap:16px}
+  .after p{font-size:18px}
+  /* tentativas: título e a frase principal */
+  .vs{gap:10px}
+  .vs__card{padding:18px;gap:8px}
+  .vs__card small{display:none}
+  .vs__card h3{font-size:17px}
+  .vs__card p{font-size:0;line-height:0}
+  .vs__card p b{font-size:14.5px;line-height:1.45;font-weight:400;color:var(--muted)}
+  .vs__ours{padding:22px;gap:18px}
+  .vs__ours h3{font-size:21px}
+  .vs__ours li span{display:none}
+  .vs__label{font-size:16px;margin-bottom:12px}
+  .mech{gap:8px;grid-auto-rows:auto}
+  .mech li{grid-template-columns:32px 1fr;gap:12px;padding:12px 14px}
+  .mech li > b{width:32px;height:32px;font-size:14px}
+  .mech li{align-items:start}
+  .mech strong{font-size:16.5px}
+  .vs__ours .mech li span{display:block;font-size:14px;line-height:1.45;margin-top:5px}
+  .vs__left{gap:16px}
+  .vs__who{max-width:none}
+  .vs__who img{aspect-ratio:1/1;object-position:center 8%}
+  .vs__ours ul{gap:12px}
+  /* case */
+  .case{gap:20px}
+  .case__big{font-size:76px}
+  .case__big small{font-size:16px;margin-top:10px}
+  .flow{margin-top:16px}
+  .skin{margin-top:22px;gap:8px}
+  .skin li{padding:14px 16px;grid-template-columns:auto 1fr;align-items:center;column-gap:12px}
+  .skin h3{font-size:16.5px}
+  .skin p{display:none}
+  .flow li{padding:14px}
+  .flow li span{display:none}
+  .flow__key{font-size:13.5px}
+  .case__photos .ph:last-child{display:none}
+  /* depoimentos e evento: carrossel de arrastar */
+  .deps,.mosaic{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin-inline:-18px;padding:0 18px 6px;scrollbar-width:none}
+  .deps::-webkit-scrollbar,.mosaic::-webkit-scrollbar{display:none}
+  .dep,.dep.is-extra{display:block;flex:0 0 62%;scroll-snap-align:center}
+  .dep:hover{transform:none}
+  #deps-more{display:none}
+  .deps__more{margin-top:20px}
+  .deps__more .btn{width:100%}
+  .mosaic .ph{flex:0 0 78%;aspect-ratio:4/5;scroll-snap-align:center}
+  .plaques{margin-top:40px;gap:20px}
+  .plaques__imgs{gap:10px}
+  /* o que instalamos: só os títulos */
+  .col{gap:18px}
+  .col__top{padding-bottom:16px}
+  .col__top h3{font-size:23px}
+  .items{gap:12px}
+  .items li{align-items:center}
+  .items p{display:none}
+  /* como funciona */
+  .steps li{grid-template-columns:40px 1fr;gap:14px;padding-bottom:20px;align-items:center}
+  .steps li::before{width:40px;height:40px;font-size:16px}
+  .steps li:not(:last-child)::after{left:19.5px;top:40px}
+  .steps h3{margin-top:0;font-size:17px}
+  .steps p{display:none}
+  .report{padding:20px;gap:14px}
+  .report > div:nth-child(2),.report > div:nth-child(3){display:none}
+  /* para quem, formatos, dúvidas, final */
+  .fit li{font-size:15.5px}
+  .fit ul{gap:10px}
+  .plan{gap:16px}
+  .plan h3{font-size:23px}
+  .plan ul{gap:8px;padding-top:14px}
+  .plan li{font-size:15px}
+  summary{padding:16px 18px;font-size:16px}
+  details p{padding:0 18px 18px;font-size:15px}
+  .final .wrap{gap:18px}
+  .next{gap:10px;margin-top:0}
+  .next li{padding:14px 16px;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+  .next li b{grid-row:1}
+  .next li strong{font-size:15.5px;grid-column:2}
+  .next li span{display:none}
+  .ps{margin-top:20px;padding:18px 20px}
+  .final .ps p{font-size:15px}
+  .final .ps p + p{display:none}
+  .anchor{gap:20px}
+  .anchor__copy .lead{display:none}
+  .anchor__rows li{grid-template-columns:76px 1fr;gap:14px;padding:18px 0;align-items:center}
+  .anchor__rows b{font-size:27px}
+  .anchor__rows h3{font-size:17px;margin:0}
+  .anchor__rows p{display:none}
+  .anchor__end{margin-top:28px;padding:24px;gap:18px}
+  .anchor__end p{font-size:19px}
+  .anchor__end .btn{width:100%}
+}
+.casebg{position:relative;isolation:isolate;background:#07090d url(img/grupo-laquila-fachada.jpg) center 42%/cover no-repeat;color:#fff}
+.casebg::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 46% 70% at 50% 46%,rgba(7,9,13,.62),rgba(7,9,13,.9) 78%),linear-gradient(180deg,rgba(7,9,13,.75),rgba(7,9,13,.35) 30%,rgba(7,9,13,.35) 70%,rgba(7,9,13,.85))}
+.casebg .case__big{background:linear-gradient(180deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.casebg .case__big small{color:#e7e9ee;-webkit-text-fill-color:#e7e9ee}
+.casebg .lead{color:#d5d8df}
+.casebg h2,.casebg .lead{text-shadow:0 2px 24px rgba(0,0,0,.55)}
+#case-prova .skin{margin-top:0}
+.case__photos{grid-template-columns:1fr}
+.case__photos .ph{aspect-ratio:21/9}
+@media (max-width:640px){.casebg{background-position:center 30%}.casebg::before{background:linear-gradient(180deg,rgba(7,9,13,.8),rgba(7,9,13,.72) 40%,rgba(7,9,13,.92))}.case__photos .ph{aspect-ratio:16/10}}
+.lies{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.lie{border:1px solid var(--line);border-radius:var(--r);padding:28px;display:grid;gap:18px;align-content:start;background:var(--bg-2);transition:border-color .25s,transform .25s}
+.lie:hover{border-color:rgba(233,180,76,.4);transform:translateY(-2px)}
+.lie small{justify-self:start;font:700 11.5px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2);padding:8px 13px;border-radius:99px;border:1px solid rgba(233,180,76,.4);background:rgba(233,180,76,.09)}
+.lie blockquote{margin:0;padding:18px 20px;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;background:rgba(255,255,255,.045);font:700 clamp(18px,1.6vw,21px)/1.3 var(--display);letter-spacing:-.015em;color:var(--ink)}
+.lie blockquote em{font-style:normal;color:var(--gold)}
+.lie p{color:var(--muted);font-size:16px}
+.lie p b{color:#ff7a66;font-weight:700}
+.lie p strong{color:var(--ink);font-weight:600}
+@media (max-width:980px){.lies{grid-template-columns:1fr}}
+@media (max-width:640px){.lie{padding:20px;gap:14px}.lie blockquote{padding:14px 16px;font-size:17px}.lie p{font-size:15px}}
+.fsteps__top{display:flex;justify-content:space-between;align-items:center;font:500 13px/1 var(--text);color:var(--muted)}
+.fsteps__top b{color:var(--gold-2);font-weight:700}
+.fsteps__bar{height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:-6px}
+.fsteps__bar i{display:block;height:100%;width:25%;border-radius:99px;background:linear-gradient(90deg,var(--gold-2),var(--gold));transition:width .35s ease}
+.fsteps{display:grid}
+.fstep{grid-area:1/1;border:0;padding:0;margin:0;min-width:0;display:grid;gap:14px;align-content:start;visibility:hidden;opacity:0;transform:translateX(14px);transition:opacity .3s ease,transform .3s ease}
+.fstep.is-on{visibility:visible;opacity:1;transform:none}
+.fstep legend{padding:0;font:700 22px/1.2 var(--display);letter-spacing:-.02em;color:var(--ink);margin-bottom:8px}
+.fstep > p{color:var(--muted);font-size:15px;margin-top:-6px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.chip span{display:flex;align-items:center;min-height:54px;padding:10px 15px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:#0d0f12;color:var(--ink);font:500 15.5px/1.25 var(--text);transition:border-color .2s,background .2s,transform .15s}
+.chip:hover span{border-color:rgba(233,180,76,.55)}
+.chip:active span{transform:scale(.98)}
+.chip input:focus-visible + span{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,180,76,.18)}
+.chip input:checked + span{border-color:var(--gold);background:rgba(233,180,76,.12);color:var(--gold-2)}
+.form__back{justify-self:start;background:none;border:0;padding:4px 0;color:var(--muted);font:500 14px/1 var(--text);cursor:pointer;margin-top:-6px}
+.form__back:hover{color:var(--ink)}
+.form__status:empty{display:none}
+.turn{margin:56px auto 56px;max-width:820px;text-align:center;display:grid;gap:16px;justify-items:center;position:relative;padding:40px 0}
+.turn::before,.turn::after{content:"";position:absolute;left:50%;width:1px;height:28px;background:linear-gradient(180deg,transparent,var(--gold))}
+.turn::before{top:0}
+.turn::after{bottom:0;transform:rotate(180deg)}
+.turn h3{font-size:clamp(26px,3.2vw,40px);line-height:1.1;letter-spacing:-.03em}
+.turn p{color:var(--muted);font-size:18px;max-width:680px}
+.afterlife{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.afterlife li{border:1px solid var(--line);border-radius:var(--r);padding:28px;display:grid;gap:12px;align-content:start;background:var(--bg-2);transition:border-color .25s,transform .25s}
+.afterlife li:hover{border-color:rgba(233,180,76,.4);transform:translateY(-2px)}
+.after__ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--gold-2);border:1px solid rgba(233,180,76,.3);background:rgba(233,180,76,.08);margin-bottom:4px}
+.after__ic svg{width:22px;height:22px}
+.afterlife h3{font-size:20px;line-height:1.2}
+.afterlife p{color:var(--muted);font-size:16px}
+.afterlife__cta{margin-top:36px;display:flex;justify-content:center}
+@media (max-width:980px){.afterlife{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+  .afterlife{grid-template-columns:1fr;gap:10px}
+  .afterlife li{grid-template-columns:40px 1fr;column-gap:14px;row-gap:4px;padding:16px;align-items:start}
+  .after__ic{width:40px;height:40px;grid-row:1/3;margin:0}
+  .afterlife h3{font-size:16.5px}
+  .afterlife p{font-size:14px;grid-column:2}
+  .turn{margin:34px auto;padding:30px 0}
+  .turn p{font-size:15.5px}
+  .fstep legend{font-size:20px}
+  .chip span{min-height:50px;font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.fstep,.fsteps__bar i{transition:none}}
+@media (min-width:981px){
+  .vs__left{grid-template-rows:auto auto 1fr}
+  .vs__who{max-width:none;height:100%;min-height:420px}
+  .vs__who img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-position:center 18%}
+  .vs__who figcaption{padding:70px 24px 20px}
+  .vs__who figcaption b{font-size:22px}
+  .vs__who figcaption span{font-size:15px}
+}
+.depc{margin:0;display:grid;gap:12px;align-content:start;min-width:0}
+.dep__cap{font-size:14.5px;line-height:1.45;color:var(--muted)}
+.dep__cap b{display:block;font:700 16.5px/1.25 var(--display);letter-spacing:-.01em;color:var(--gold-2);margin-bottom:4px}
+.pvsec{padding-block:72px}
+.pv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:48px;align-items:center}
+.pv .deps{grid-template-columns:repeat(3,1fr)}
+.pv__txt{display:grid;gap:16px;align-content:center}
+.pv__txt h2{font-size:clamp(26px,2.8vw,36px);line-height:1.1}
+.pv__txt h3{font-size:clamp(24px,2.5vw,32px);line-height:1.12;letter-spacing:-.025em}
+.pv__txt p{color:var(--muted)}
+.pv__more{display:inline-flex;align-items:center;gap:8px;color:var(--gold-2);font-weight:600;font-size:15.5px;justify-self:start}
+.pv__more svg{width:16px;height:16px;transition:transform .2s}
+.pv__more:hover svg{transform:translateX(3px)}
+.pv--in{margin-top:56px}
+.deps--6{grid-template-columns:repeat(6,1fr);gap:14px}
+.deps--6 .dep__play{width:48px;height:48px;margin:-24px 0 0 -24px}
+.deps--6 .dep__cap{font-size:13.5px}
+.deps--6 .dep__cap b{font-size:15px}
+@media (max-width:980px){.pv{grid-template-columns:1fr;gap:28px}.deps--6{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){
+  .pvsec{padding-block:44px}
+  .pv .deps,.deps--6{display:flex}
+  .deps .depc{flex:0 0 62%;scroll-snap-align:center}
+  .pv__txt p{display:none}
+  .pv__txt{gap:10px}
+  .pv--in{margin-top:34px}
+  .dep__cap,.deps--6 .dep__cap{font-size:13.5px}
+  .dep__cap b,.deps--6 .dep__cap b{font-size:15px}
+}
+.pvsec{padding-bottom:0}
+.pvsec + section{padding-top:72px}
+.pv__note{margin-top:28px;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px 18px;border:1px solid var(--line);border-radius:99px;font-size:15px;color:var(--muted);transition:border-color .2s,color .2s}
+.pv__note b{color:var(--gold-2);font-weight:600}
+.pv__note svg{width:16px;height:16px;color:var(--gold-2)}
+.pv__note:hover{border-color:rgba(233,180,76,.45);color:var(--ink)}
+@media (max-width:640px){.pvsec + section{padding-top:44px}.pv__note{margin-top:18px;font-size:13.5px;padding:12px 14px;flex-wrap:wrap;border-radius:14px}.pv__more{display:none}}
+.stats .stat{justify-items:center;text-align:center}
+.stats .stat b{justify-content:center}
+.stats .stat::before,.stats .stat:first-child::before,.stats .stat:nth-child(odd)::before{left:50%;transform:translateX(-50%)}
+.stats .stat:first-child{padding-left:28px}
+@media (max-width:980px){.stats .stat:nth-child(odd){padding-left:18px}}
+@media (max-width:640px){.stats .stat,.stats .stat:nth-child(odd),.stats .stat:first-child{padding-left:12px;padding-right:12px}}
+.fstep:not(.is-on){display:none}
+.fstep.is-on{animation:fstepIn .3s ease both}
+@keyframes fstepIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fstep.is-on{animation:none}}
+.feat{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);grid-template-areas:"video head" "video body";column-gap:64px;row-gap:32px;align-items:start}
+.feat__head{grid-area:head;display:grid;gap:18px}
+.feat__head h2{font-size:clamp(30px,3.6vw,46px)}
+.feat__video{grid-area:video;position:relative}
+.feat__video .dep{border:0;border-radius:22px;box-shadow:0 0 0 1px rgba(154,106,12,.35),0 30px 60px -30px rgba(20,22,26,.55)}
+.feat__video::before{content:"";position:absolute;inset:14px -14px -14px 14px;border-radius:22px;background:linear-gradient(140deg,var(--gold-2),var(--gold));z-index:0}
+.feat__video .dep{position:relative;z-index:1}
+.feat__body{grid-area:body;display:grid;gap:26px;justify-items:start}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
+.ba__col{border-radius:var(--r);padding:26px;background:#fbf9f4;border:1px solid var(--light-line);display:grid;gap:16px;align-content:start}
+.ba__col small{font:700 12px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--light-muted)}
+.ba__col ul{display:grid;gap:12px}
+.ba__col li{position:relative;padding-left:22px;font-size:16px;line-height:1.4;color:var(--light-ink)}
+.ba__col li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;border-radius:2px;background:#b9502f}
+.ba__col--after{background:var(--light-ink);border-color:transparent;color:var(--light)}
+.ba__col--after small{color:var(--gold)}
+.ba__num{display:grid;gap:6px}
+.ba__num b{font:800 clamp(56px,6vw,84px)/.9 var(--display);letter-spacing:-.05em;background:linear-gradient(180deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ba__num span{font:600 17px/1.3 var(--text);color:#e7e9ee}
+.ba__col blockquote{margin:0;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-size:15.5px;line-height:1.45;color:#c9ccd3}
+.feat__quote{margin:0;padding-left:18px;border-left:3px solid #9a6a0c;font:600 clamp(19px,2vw,24px)/1.3 var(--display);letter-spacing:-.015em;color:var(--light-ink)}
+@media (max-width:980px){.feat{grid-template-columns:1fr;grid-template-areas:"head" "video" "body";row-gap:28px}.feat__video{max-width:340px;margin-inline:auto;width:100%}}
+@media (max-width:640px){
+  .feat__head .lead{font-size:15.5px}
+  .feat__video{max-width:260px}
+  .feat__video::before{inset:10px -10px -10px 10px}
+  .ba{grid-template-columns:1fr;gap:10px}
+  .ba__col{padding:18px;gap:12px}
+  .ba__col li{font-size:15px}
+  .ba__num{grid-template-columns:auto 1fr;align-items:center;gap:14px}
+  .ba__num b{font-size:56px}
+  .ba__num span{font-size:15px}
+  .feat__body{gap:20px}
+  .feat__body .btn{width:100%}
+  .feat__quote{font-size:18px}
+}
+.ba__col li b{font-weight:700}
+.feat__ask{font:700 clamp(20px,2.1vw,26px)/1.25 var(--display);letter-spacing:-.02em;color:var(--light-ink)}
+@media (max-width:640px){.feat__ask{font-size:19px}}
+#provas,#instalamos{padding-top:0}
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__row">
+    <span>MAIS DE 1.000 CONTRATOS POR MÊS HÁ MAIS DE 30 MESES CONSECUTIVOS NA LAQUILA ADVOGADOS</span><span>MARKETING E VENDAS ESTRUTURADOS DENTRO DO SEU ESCRITÓRIO</span><span>MAIS DE 1.500 ESCRITÓRIOS DE ADVOCACIA ATENDIDOS</span>
+    <span>MAIS DE 1.000 CONTRATOS POR MÊS HÁ MAIS DE 30 MESES CONSECUTIVOS NA LAQUILA ADVOGADOS</span><span>MARKETING E VENDAS ESTRUTURADOS DENTRO DO SEU ESCRITÓRIO</span><span>MAIS DE 1.500 ESCRITÓRIOS DE ADVOCACIA ATENDIDOS</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="#topo">LAQUILA <small>Educação</small></a>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#dores">O problema</a>
+      <a href="#case">Nosso case</a>
+      <a href="#provas">Depoimentos</a>
+      <a href="#instalamos">O que instalamos</a>
+      <a href="#como">Como funciona</a>
+      <a href="#perguntas">Dúvidas</a>
+    </nav>
+    <a class="btn btn--sm" href="#agendar">Falar com especialista</a>
+  </div>
+</header>
+
+<main id="topo">
+
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <span class="pill"><i></i>Para escritórios que faturam acima de R$ 30 mil por mês</span>
+        <h1>Instalamos no seu escritório o marketing e o comercial que fecham <span class="gold">mais de 1.000 contratos por mês.</span></h1>
+        <p class="lead">Os especialistas da Laquila montam os dois setores junto com o seu time: da campanha que traz o cliente até o contrato assinado e a documentação pronta para o protocolo.</p>
+        <ul class="checks">
+          <li>O mesmo processo que roda todos os dias na Laquila Advogados</li>
+          <li>Encontros individuais com especialista de marketing e de comercial</li>
+          <li>Relatório e tarefas com responsável depois de cada encontro</li>
+        </ul>
+      </div>
+
+      <form class="form" id="agendar" novalidate>
+        <div class="fsteps__top"><span>Passo <b id="fs-n">1</b> de 4</span><span>Menos de 1 minuto</span></div>
+        <div class="fsteps__bar" aria-hidden="true"><i id="fs-bar"></i></div>
+        <div class="fsteps">
+          <fieldset class="fstep is-on"><legend>Qual a área de atuação do escritório?</legend><p>Você está agendando uma reunião com um especialista da Laquila sobre o seu escritório.</p><div class="chips"><label class="chip"><input type="radio" name="area" value="Previdenciário"><span>Previdenciário</span></label><label class="chip"><input type="radio" name="area" value="Trabalhista"><span>Trabalhista</span></label><label class="chip"><input type="radio" name="area" value="Cível e consumidor"><span>Cível e consumidor</span></label><label class="chip"><input type="radio" name="area" value="Família"><span>Família</span></label><label class="chip"><input type="radio" name="area" value="Tributário"><span>Tributário</span></label><label class="chip"><input type="radio" name="area" value="Outra área"><span>Outra área</span></label></div></fieldset>
+          <fieldset class="fstep" inert><legend>Qual o seu cargo no escritório?</legend><p>Assim o especialista já sabe com quem vai conversar.</p><div class="chips"><label class="chip"><input type="radio" name="cargo" value="Sócio"><span>Sócio</span></label><label class="chip"><input type="radio" name="cargo" value="Advogado"><span>Advogado</span></label><label class="chip"><input type="radio" name="cargo" value="Gestor"><span>Gestor</span></label><label class="chip"><input type="radio" name="cargo" value="Outro"><span>Outro</span></label></div></fieldset>
+          <fieldset class="fstep" inert><legend>Quanto o escritório fatura por mês?</legend><p>Uma faixa aproximada já ajuda a preparar a reunião.</p><div class="chips"><label class="chip"><input type="radio" name="faturamento" value="Até R$ 30 mil"><span>Até R$ 30 mil</span></label><label class="chip"><input type="radio" name="faturamento" value="R$ 30 mil a R$ 50 mil"><span>R$ 30 mil a R$ 50 mil</span></label><label class="chip"><input type="radio" name="faturamento" value="R$ 50 mil a R$ 100 mil"><span>R$ 50 mil a R$ 100 mil</span></label><label class="chip"><input type="radio" name="faturamento" value="Acima de R$ 100 mil"><span>Acima de R$ 100 mil</span></label></div></fieldset>
+          <fieldset class="fstep" inert><legend>Como o especialista fala com você?</legend><p>Ele chama você no WhatsApp para combinar o horário.</p>
+            <div class="field"><label for="f-nome">Nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" required></div>
+            <div class="field"><label for="f-zap">WhatsApp com DDD</label><input id="f-zap" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required></div>
+            <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="Coloque seu melhor e-mail" required></div>
+            <button class="btn btn--full" type="submit">Quero agendar minha reunião <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+          </fieldset>
+        </div>
+        <p class="form__status" role="status"></p>
+        <button class="form__back" type="button" id="fs-back" hidden>&larr; Voltar</button>
+        <p class="form__note">Seus dados são usados só para o contato sobre a reunião.</p>
+        <p class="form__proof"><span><b>+1.500</b> escritórios atendidos</span><i></i><span><b>+1.000</b> contratos/mês há 30 meses</span></p>
+      </form>
+    </div>
+
+    <div class="stats">
+      <div class="wrap stats__in">
+        <div class="stat"><span class="stat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 15.5l2 2 4-4.5"/></svg></span><b><i>+</i><span data-count="1000">1.000</span></b><span>contratos por mês há mais de 30 meses consecutivos na Laquila Advogados</span></div>
+        <div class="stat"><span class="stat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l8-3 8 3v15"/><path d="M2.5 21h19"/><path d="M9 21v-4h6v4"/><path d="M9 9h.010M15 9h.010M9 13h.010M15 13h.010"/></svg></span><b><i>+</i><span data-count="1500">1.500</span></b><span>escritórios de advocacia já atendidos pelo Grupo Laquila</span></div>
+        <div class="stat"><span class="stat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3"/></svg></span><b><i>+</i><span data-count="600">600</span></b><span>encontros de estruturação com sócios e equipes</span></div>
+        <div class="stat"><span class="stat__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5.5-5.5 4 4L21 7"/><path d="M15 7h6v6"/></svg></span><b><span data-count="2">2</span></b><span>setores estruturados: marketing e vendas</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prova-topo" class="pvsec">
+    <div class="wrap">
+      <div class="pv">
+        <div class="pv__txt rv">
+          <span class="eyebrow">Quem já passou por aqui</span>
+          <h2>Sócios de escritórios atendidos pela Laquila contam o que mudou.</h2>
+          <p>Depoimentos gravados no Laquila Experience. Toque para assistir.</p>
+          <a class="pv__more" href="#provas">Ver os 12 depoimentos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+        <div class="deps rv">
+          <figure class="depc"><div class="dep"><video src="depoimentos/dep-04.mp4" poster="depoimentos/dep-04.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: De 80 para mais de 500 contratos por mês"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><figcaption class="dep__cap"><b>De 80 para mais de 500 contratos por mês</b>“Hoje o meu escritório já tem passado mais de quinhentos contratos por mês.”</figcaption></figure>
+          <figure class="depc"><div class="dep"><video src="depoimentos/dep-11.mp4" poster="depoimentos/dep-11.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Média de 100 contratos por mês"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><figcaption class="dep__cap"><b>Média de 100 contratos por mês</b>“Eu sei quantos contratos vou fechar.”</figcaption></figure>
+          <figure class="depc"><div class="dep"><video src="depoimentos/dep-01.mp4" poster="depoimentos/dep-01.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: 90 contratos no primeiro mês"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><figcaption class="dep__cap"><b>90 contratos no primeiro mês</b>“Uma coisa que eu nunca tinha visto na minha advocacia tradicional.”</figcaption></figure>
+        </div>
+      </div>
+      <a class="pv__note rv" href="#provas"><b>3 de 12 depoimentos.</b> Os outros estão mais abaixo na página <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M4 9l4 4 4-4"/></svg></a>
+    </div>
+  </section>
+
+  <section id="dores">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">O problema</span>
+        <h2>Seu escritório já anuncia, mas não vende. Problema no <em class="script">Marketing</em> ou <em class="script">Venda</em>?</h2>
+        <p>Na maioria dos escritórios que atendemos, o anúncio até traz gente. O que falta é processo depois que o lead chega. Veja se alguma destas situações acontece aí:</p>
+      </div>
+      <div class="cards">
+        <article class="card rv"><span class="card__n">01</span><h3>O lead espera horas pela primeira resposta</h3><p>Quem chama no WhatsApp fala com três escritórios ao mesmo tempo. Fecha com o que respondeu primeiro e soube conduzir a conversa.</p></article>
+        <article class="card rv"><span class="card__n">02</span><h3>Só o sócio sabe fechar</h3><p>Quando ele está em audiência ou de férias, os contratos param. Ninguém mais tem roteiro, proposta nem autonomia para assinar.</p></article>
+        <article class="card rv"><span class="card__n">03</span><h3>A verba de anúncio sai e ninguém sabe o custo por contrato</h3><p>O relatório mostra cliques e leads. Quanto custou cada contrato assinado, e qual campanha trouxe, ninguém consegue responder.</p></article>
+        <article class="card rv"><span class="card__n">04</span><h3>O contrato é assinado e trava na documentação</h3><p>O cliente some na hora de mandar os documentos. A petição atrasa, o protocolo atrasa e o honorário demora a entrar.</p></article>
+      </div>
+      <div class="after rv">
+        <p>Cada um desses pontos tem um processo pronto dentro da Laquila Advogados.</p>
+        <a class="btn" href="#agendar">Quero estruturar meu escritório <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <section class="light" id="destaque">
+    <div class="wrap">
+      <div class="feat">
+        <div class="feat__head rv">
+          <span class="eyebrow">Talvez seja o seu escritório hoje</span>
+          <h2>Duas agências depois, ele também achava que marketing não funcionava para o escritório dele.</h2>
+          <p class="lead">Você conhece a cena: a verba sai todo mês, o lead até aparece, o contrato não fecha, e alguém diz que o lead é ruim. Depois de um tempo você passa a desconfiar de qualquer promessa. Ele estava exatamente aí. Hoje é um dos clientes que mais fecham contratos com a gente.</p>
+        </div>
+        <div class="feat__video rv">
+          <div class="dep"><video src="depoimentos/destaque.mp4" poster="depoimentos/destaque.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: 29 contratos nos primeiros 12 dias"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
+        </div>
+        <div class="feat__body rv">
+          <div class="ba">
+            <div class="ba__col">
+              <small>Ele antes. Talvez você hoje.</small>
+              <ul>
+                <li><b>Já pagou agência e o resultado não veio.</b> No caso dele, duas.</li>
+                <li><b>Parou de acreditar em marketing.</b> Cada mês sem retorno pesa mais que o anterior.</li>
+                <li><b>Trava na hora de fechar.</b> Principalmente o contrato de médio e alto ticket, que é o que paga a conta.</li>
+                <li><b>Pensa duas vezes antes de investir de novo.</b> Ele quase não entrou.</li>
+              </ul>
+            </div>
+            <div class="ba__col ba__col--after">
+              <small>Ele depois</small>
+              <p class="ba__num"><b>29</b><span>contratos fechados nos primeiros 12 dias</span></p>
+              <blockquote>“É um investimento que cabe no bolso do escritório.”</blockquote>
+            </div>
+          </div>
+          <p class="feat__ask">Quanto custa para o seu escritório mais um mês desse jeito?</p>
+          <a class="btn" href="#agendar">Quero dar o primeiro passo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="porque">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">A causa por trás disso</span>
+        <h2>O jeito de vender do seu escritório mora na cabeça de uma pessoa.</h2>
+        <p>O que dizer para o lead, quando insistir, como apresentar os honorários, quais documentos cobrar: hoje isso está na memória do sócio ou de quem mais fecha. Enquanto estiver lá, ninguém consegue repetir, ninguém consegue medir, e tudo vai embora junto com a pessoa.</p>
+      </div>
+      <p class="vs__label rv">Quatro ideias que mantêm o escritório no mesmo lugar</p>
+      <div class="lies">
+        <article class="lie rv"><small>Mentira 1</small><blockquote>“Se eu <em>investir mais em tráfego</em>, vai entrar mais contrato.”</blockquote><p><b>Falso.</b> Entra mais lead, e ele cai no mesmo atendimento que já perde cliente hoje. <strong>O custo por contrato sobe</strong> e quem atende fica ainda mais sobrecarregado.</p></article>
+        <article class="lie rv"><small>Mentira 2</small><blockquote>“Se eu <em>fizer um curso ou uma mentoria</em>, eu resolvo o comercial.”</blockquote><p><b>Falso.</b> Você aprende bastante, e o conhecimento fica em <strong>mais uma cabeça: a sua</strong>. Na segunda-feira o time continua sem roteiro para aplicar.</p></article>
+        <article class="lie rv"><small>Mentira 3</small><blockquote>“Se eu <em>contratar um bom vendedor</em>, ele resolve isso pra mim.”</blockquote><p><b>Falso.</b> Ele entra sem roteiro e aprende olhando. Se dá certo, o escritório ganha <strong>mais uma âncora</strong>. Se ele sai, leva junto o jeito de fechar.</p></article>
+        <article class="lie rv"><small>Mentira 4</small><blockquote>“Se eu <em>colocar um CRM e automação</em>, organiza tudo.”</blockquote><p><b>Falso.</b> Ferramenta organiza <strong>o processo que já existe</strong>. Sem um jeito definido de atender e fechar, o CRM vira mais uma tela que ninguém preenche.</p></article>
+      </div>
+      <div class="turn rv">
+        <span class="eyebrow">A virada</span>
+        <h3>As quatro tentam consertar uma peça. O que falta no seu escritório é a estrutura inteira.</h3>
+        <p>Tráfego, curso, vendedor e CRM funcionam quando existe um processo por baixo. Sem ele, cada um vira mais um gasto. O que resolve é ligar o anúncio ao contrato assinado com um jeito de trabalhar que fica no escritório.</p>
+      </div>
+      <div class="vs__ours rv">
+        <div class="vs__left">
+          <span class="eyebrow">Como a estruturação resolve</span>
+          <h3>Ela tira esse conhecimento da cabeça das pessoas e instala no escritório.</h3>
+          <figure class="vs__who"><img src="img/eduardo-ceo.jpg" alt="Eduardo, CEO do Grupo Laquila" loading="lazy" width="1000" height="1400"><figcaption><b>Eduardo</b><span>CEO do Grupo Laquila</span></figcaption></figure>
+        </div>
+        <ol class="mech">
+          <li><b>1</b><div><strong>Abrimos o escritório e achamos onde o contrato está escapando</strong><span>Campanhas, conversas de WhatsApp, propostas enviadas, contratos que não fecharam. O especialista olha tudo e aponta em que ponto você perde cliente hoje.</span></div></li>
+          <li><b>2</b><div><strong>Colocamos os seus números na mesa</strong><span>Quanto custa cada lead, quanto tempo ele espera por resposta, quantos viram contrato. O que era sensação vira dado, e você para de decidir no escuro.</span></div></li>
+          <li><b>3</b><div><strong>Escrevemos o jeito de vender e treinamos o seu time nele</strong><span>O que só você ou o seu melhor vendedor sabe fazer vira roteiro, script e checklist. Quem atende e quem fecha aprende a tática: o que falar, quando insistir, como levar até a assinatura.</span></div></li>
+          <li><b>4</b><div><strong>Voltamos a cada encontro para medir e cobrar</strong><span>Toda tarefa sai com dono e prazo. No encontro seguinte o especialista confere o que foi feito e o que os números mostraram. Ninguém entrega um plano e some.</span></div></li>
+          <li class="mech__proof"><b>5</b><div><strong>Nada disso é teste: já roda todos os dias no nosso escritório</strong><span>É o processo que fecha mais de 1.000 contratos por mês na Laquila Advogados, há mais de 30 meses seguidos. Você recebe o que já deu certo com o nosso próprio dinheiro em jogo.</span></div></li>
+        </ol>
+      </div>
+      <div class="pv pv--in">
+        <div class="pv__txt rv">
+          <span class="eyebrow">Na prática</span>
+          <h3>Quem saiu do improviso conta como ficou.</h3>
+          <p>Métrica no lugar de palpite, comercial organizado e o sócio com tempo de volta.</p>
+        </div>
+        <div class="deps rv">
+          <figure class="depc"><div class="dep"><video src="depoimentos/dep-12.mp4" poster="depoimentos/dep-12.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Resultado em cinco meses"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><figcaption class="dep__cap"><b>Resultado em cinco meses</b>“Eu era 100% refém… e hoje não. Hoje eu consegui setorizar isso.”</figcaption></figure>
+          <figure class="depc"><div class="dep"><video src="depoimentos/dep-06.mp4" poster="depoimentos/dep-06.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Mais tempo para a parte estratégica"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><figcaption class="dep__cap"><b>Mais tempo para a parte estratégica</b>“Com a organização do comercial a gente conseguiu ter mais tempo.”</figcaption></figure>
+          <figure class="depc"><div class="dep"><video src="depoimentos/dep-02.mp4" poster="depoimentos/dep-02.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Mais de 30x de retorno sobre o investido"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><figcaption class="dep__cap"><b>Mais de 30x de retorno sobre o investido</b>“Muita gente investe no tráfego pago e coloca muito dinheiro, muita energia… não sabe nem o que tá voltando.”</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="casebg" id="case">
+    <div class="wrap">
+      <div class="case">
+        <p class="case__big rv">+1.000<small>contratos por mês há mais de 30 meses consecutivos na Laquila Advogados</small></p>
+        <div class="case__copy rv">
+          <span class="eyebrow">Somos o nosso próprio case</span>
+          <h2>Antes de instalar no seu escritório, a gente precisou resolver no nosso.</h2>
+          <p class="lead">A Laquila Advogados já foi um escritório que só andava com os sócios em cima. O atendimento dependia de quem estava disponível, o fechamento dependia de quem tinha jeito, e crescer significava trabalhar mais horas. Tudo o que levamos para o seu escritório foi criado para resolver isso lá dentro.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="case-prova">
+    <div class="wrap">
+      <ul class="skin rv">
+        <li><b>01</b><h3>Testamos com o nosso dinheiro</h3><p>Cada campanha, roteiro de atendimento e script de fechamento roda primeiro na nossa operação, com a nossa verba e os nossos clientes.</p></li>
+        <li><b>02</b><h3>Erramos antes de você</h3><p>O que não deu resultado ficou pelo caminho. Para o seu escritório vai só o que passou no teste do dia a dia.</p></li>
+        <li><b>03</b><h3>Continuamos usando hoje</h3><p>O mesmo processo segue rodando na Laquila Advogados. Se ele parar de funcionar, quem sente primeiro é a gente.</p></li>
+      </ul>
+      <ol class="flow rv">
+        <li class="is-ours"><b>01</b><strong>Anúncio</strong><span>Oferta, campanha e criativo</span></li>
+        <li class="is-ours"><b>02</b><strong>Atendimento</strong><span>Primeira resposta e qualificação</span></li>
+        <li class="is-ours"><b>03</b><strong>Fechamento</strong><span>Closer, proposta e contrato</span></li>
+        <li class="is-ours"><b>04</b><strong>Coleta</strong><span>Documentos e entrevista</span></li>
+        <li><b>05</b><strong>Petição inicial</strong><span>Com as informações já coletadas</span></li>
+        <li><b>06</b><strong>Protocolo</strong><span>Processo distribuído</span></li>
+      </ol>
+      <p class="flow__key rv"><i></i>As quatro primeiras etapas são as que a Estruturação de Marketing e Vendas instala no seu escritório.</p>
+      <div class="case__photos rv">
+        <div class="ph"><img src="img/laquila-advogados-escritorio.jpg" alt="Sala de operação da Laquila Advogados, com a marca do escritório na parede" loading="lazy" width="1400" height="934"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="depois">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">O depois</span>
+        <h2>Como fica o escritório quando o processo está instalado.</h2>
+        <p>A estruturação existe para devolver a você o controle e o tempo. Na prática, é isto que muda:</p>
+      </div>
+      <ul class="afterlife">
+        <li class="rv"><span class="after__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span><h3>O time fecha contrato sem você na conversa</h3><p>Quem atende e quem fecha segue o roteiro. Você deixa de ser chamado em cada negociação.</p></li>
+        <li class="rv"><span class="after__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15v-3M12 15V9M16 15V7"/></svg></span><h3>Você sabe o número do mês antes de ele acabar</h3><p>Leads, custo por contrato e taxa de fechamento no mesmo painel. A decisão de verba deixa de ser palpite.</p></li>
+        <li class="rv"><span class="after__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 010 5M18 14.5c1.8.8 3 2.6 3 5.5"/></svg></span><h3>Ninguém é insubstituível no comercial</h3><p>Se o seu melhor vendedor sair, o jeito de fechar fica. Quem entra aprende pelo roteiro desde o primeiro dia.</p></li>
+        <li class="rv"><span class="after__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></span><h3>Férias sem o faturamento cair</h3><p>Você se afasta e a operação continua atendendo, cobrando documento e assinando contrato.</p></li>
+        <li class="rv"><span class="after__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span><h3>Crescer deixa de exigir mais horas suas</h3><p>Para vender mais, você aumenta verba e time em cima de um processo que já funciona.</p></li>
+        <li class="rv"><span class="after__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg></span><h3>Um escritório que vale mais</h3><p>Operação que roda sem depender do sócio é patrimônio. Dá para delegar, abrir outra unidade ou trazer um sócio.</p></li>
+      </ul>
+      <div class="afterlife__cta rv"><a class="btn" href="#agendar">Quero isso no meu escritório <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+    </div>
+  </section>
+
+  <section id="provas">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">Resultados</span>
+        <h2>Mais de 1.500 escritórios atendidos. Ouça de quem está lá dentro.</h2>
+        <p>Depoimentos de sócios gravados no Laquila Experience, nosso encontro presencial com os escritórios atendidos. Toque para assistir.</p>
+      </div>
+      <div class="deps deps--6 rv" id="deps">
+        <figure class="depc"><div class="dep"><video src="depoimentos/dep-09.mp4" poster="depoimentos/dep-09.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Nunca mais fechou menos de 100 contratos"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><figcaption class="dep__cap"><b>Nunca mais fechou menos de 100 contratos</b>“Naquela época a minha meta era fechar cinco contratos por mês.”</figcaption></figure>
+        <figure class="depc"><div class="dep"><video src="depoimentos/dep-05.mp4" poster="depoimentos/dep-05.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: De 50 para 200 contratos"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><figcaption class="dep__cap"><b>De 50 para 200 contratos</b>“Ali eu comecei a ter a certeza de que esse projeto ia mudar a minha vida e de muita gente.”</figcaption></figure>
+        <figure class="depc"><div class="dep"><video src="depoimentos/dep-03.mp4" poster="depoimentos/dep-03.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Mais que o dobro de contratos"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><figcaption class="dep__cap"><b>Mais que o dobro de contratos</b>“O investimento com certeza valeu a pena.”</figcaption></figure>
+        <figure class="depc"><div class="dep"><video src="depoimentos/dep-10.mp4" poster="depoimentos/dep-10.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Retorno financeiro no primeiro mês"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><figcaption class="dep__cap"><b>Retorno financeiro no primeiro mês</b>“O receio principal é sempre você tá investindo em algo errado… e foi sensacional.”</figcaption></figure>
+        <figure class="depc"><div class="dep"><video src="depoimentos/dep-08.mp4" poster="depoimentos/dep-08.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Trabalhista: leads em volume e com qualidade"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><figcaption class="dep__cap"><b>Trabalhista: leads em volume e com qualidade</b>“Essa dificuldade foi sanada pelo Grupo Laquila.”</figcaption></figure>
+        <figure class="depc"><div class="dep"><video src="depoimentos/dep-07.mp4" poster="depoimentos/dep-07.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Começou sozinho, numa sala pequena em Londrina"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><figcaption class="dep__cap"><b>Começou sozinho, numa sala pequena em Londrina</b>“Como crescer algo sozinho?”</figcaption></figure>
+      </div>
+      <div class="deps__more rv">
+        <a class="btn" href="#agendar">Quero o mesmo no meu escritório <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <div class="plaques rv">
+        <div class="plaques__imgs">
+          <div class="ph"><img src="img/placa-1m.jpg" alt="Placa de reconhecimento do Grupo Laquila: 1 milhão faturados em 2025" loading="lazy"></div>
+          <div class="ph"><img src="img/placa-2m.jpg" alt="Placa de reconhecimento do Grupo Laquila: 2 milhões faturados em 2025" loading="lazy"></div>
+        </div>
+        <div class="plaques__copy">
+          <span class="eyebrow">Reconhecimento</span>
+          <h2>Escritórios que passaram de R$ 1 milhão e R$ 2 milhões faturados em 2025.</h2>
+          <p>No Laquila Experience, os sócios que bateram essas marcas no ano recebem a placa de reconhecimento do grupo, na frente dos outros escritórios.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="evento" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">Laquila Experience</span>
+        <h2>Quem entra passa a conviver com sócios que estão resolvendo o mesmo problema.</h2>
+        <p>Além dos encontros individuais, os escritórios atendidos se reúnem presencialmente na sede do Grupo Laquila para palestras, painéis e troca entre sócios.</p>
+      </div>
+      <div class="mosaic rv">
+        <div class="ph"><img src="img/evento-palco.jpg" alt="Palestra no palco do Laquila Experience, com a plateia de sócios" loading="lazy"></div>
+        <div class="ph"><img src="img/evento-plateia.jpg" alt="Sócios de escritórios na plateia do evento" loading="lazy"></div>
+        <div class="ph"><img src="img/aula-funil.jpg" alt="Aula sobre marketing como entrada do funil" loading="lazy"></div>
+        <div class="ph"><img src="img/evento-painel.jpg" alt="Painel de perguntas e respostas no evento" loading="lazy"></div>
+        <div class="ph"><img src="img/entrega-placa.jpg" alt="Entrega de placa de reconhecimento a um sócio" loading="lazy"></div>
+        <div class="ph"><img src="img/evento-pergunta.jpg" alt="Sócio fazendo uma pergunta durante o evento" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+  <section id="instalamos">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">O que instalamos</span>
+        <h2>Os dois setores que mais pesam no resultado de qualquer escritório.</h2>
+        <p>É a junção de marketing e vendas que define se o seu escritório prospera ou assiste à concorrência prosperar. Por isso instalamos os dois juntos, cada um com roteiro, checklist e rotina.</p>
+      </div>
+      <div class="cols">
+        <div class="col rv">
+          <div class="col__top"><h3>Marketing</h3><span class="tag">Traz o cliente</span></div>
+          <ul class="items">
+            <li><b>1</b><div><strong>Oferta e funil</strong><p>Qual tese anunciar, para qual público e com qual promessa.</p></div></li>
+            <li><b>2</b><div><strong>Tráfego pago</strong><p>Estrutura de campanhas, verba e rotina semanal de otimização.</p></div></li>
+            <li><b>3</b><div><strong>Criativos</strong><p>Roteiro e produção dos anúncios, com inteligência artificial onde ela ajuda.</p></div></li>
+            <li><b>4</b><div><strong>Métricas</strong><p>Custo por lead e por contrato em um painel. Você acompanha de onde estiver, sem precisar perguntar para ninguém.</p></div></li>
+          </ul>
+        </div>
+        <div class="col rv">
+          <div class="col__top"><h3>Vendas</h3><span class="tag">Fecha o contrato</span></div>
+          <ul class="items">
+            <li><b>1</b><div><strong>Atendimento</strong><p>Tempo máximo de resposta e roteiro da primeira conversa. O lead é bem atendido por quem estiver no plantão.</p></div></li>
+            <li><b>2</b><div><strong>Qualificação</strong><p>As perguntas que separam quem tem direito de quem só vai ocupar o time.</p></div></li>
+            <li><b>3</b><div><strong>Fechamento</strong><p>Script, proposta de honorários e assinatura. O jeito de fechar fica com o escritório, e um closer novo aprende por ele.</p></div></li>
+            <li><b>4</b><div><strong>Coleta</strong><p>Checklist de documentos e entrevista, para a petição sair sem retrabalho.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como" style="padding-top:0">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Como o escritório sai das suas costas, passo a passo.</h2>
+      </div>
+      <div class="how">
+        <ol class="steps">
+          <li class="rv"><div><h3>Reunião com um especialista</h3><p>Você conta como o escritório capta e fecha hoje. A gente mostra o que faria diferente e qual formato faz sentido.</p></div></li>
+          <li class="rv"><div><h3>Diagnóstico do escritório</h3><p>O primeiro encontro mapeia campanhas, atendimento, fechamento e time. Sai dali a ordem do que será instalado.</p></div></li>
+          <li class="rv"><div><h3>Encontros com os especialistas</h3><p>Marketing com o especialista de marketing, comercial com o de comercial. Individuais, por chamada de vídeo e gravados.</p></div></li>
+          <li class="rv"><div><h3>Relatório, tarefas e acompanhamento</h3><p>Cada encontro vira relatório com plano de ação e tarefas com responsável. No encontro seguinte, o especialista cobra a execução no seu lugar.</p></div></li>
+        </ol>
+        <div class="report rv" role="img" aria-label="Modelo do relatório entregue após cada encontro">
+          <div class="report__head">
+            <div><span>Relatório do encontro</span><h3>Estruturação comercial e atendimento</h3></div>
+            <b class="report__badge">Encontro 03</b>
+          </div>
+          <div><h4>Diagnóstico</h4><p>Como o lead chega, quem responde e em quanto tempo, e em que ponto da conversa os contratos estão se perdendo.</p></div>
+          <div><h4>Plano de ação</h4><p>O que muda no anúncio, no roteiro de atendimento e na proposta até o próximo encontro.</p></div>
+          <div><h4>Tarefas</h4>
+            <ul class="tasks">
+              <li class="done"><i></i><b>Sócio</b><span>Aprovar a oferta da tese principal</span></li>
+              <li class="done"><i></i><b>Closer</b><span>Aplicar o novo roteiro de fechamento</span></li>
+              <li><i></i><b>Atendimento</b><span>Responder todo lead dentro do prazo combinado</span></li>
+              <li><i></i><b>Laquila</b><span>Revisar campanhas e criativos</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light" id="paraquem">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">Para quem é</span>
+        <h2>Para o sócio que decidiu parar de ser o motor do próprio escritório.</h2>
+      </div>
+      <div class="fit">
+        <div class="fit__yes rv">
+          <h3>Faz sentido se o seu escritório</h3>
+          <ul>
+            <li>Tem demanda e verba para investir, mas só anda com você em cima</li>
+            <li>Depende de uma ou duas pessoas para fechar a maior parte dos contratos</li>
+            <li>Está no mesmo faturamento há anos e quer sair desse patamar</li>
+            <li>Atua em área de volume, como previdenciário e trabalhista</li>
+          </ul>
+        </div>
+        <div class="fit__no rv">
+          <h3>Não é o melhor caminho se</h3>
+          <ul>
+            <li>Você procura uma agência que faça tudo sem envolver o seu time</li>
+            <li>O escritório ainda está começando e não tem caixa para anunciar</li>
+            <li>Você prefere continuar centralizando o comercial em você</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="formatos">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">Formatos</span>
+        <h2>Comece pelo que destrava o faturamento. Amplie quando fizer sentido.</h2>
+        <p>Os dois formatos usam os mesmos especialistas e o mesmo método. O que muda é quanto do escritório entra no trabalho.</p>
+      </div>
+      <div class="plans">
+        <div class="plan plan--main rv">
+          <span class="plan__flag">Indicado para começar</span>
+          <h3>Estruturação de Marketing e Vendas</h3>
+          <p>Para o escritório que quer captar e fechar mais sem depender do sócio nem de um vendedor só. É o menor investimento entre os dois formatos.</p>
+          <ul>
+            <li>Oferta, funil e tráfego pago</li>
+            <li>Criativos e painel de métricas</li>
+            <li>Atendimento e qualificação</li>
+            <li>Fechamento e coleta de documentos</li>
+            <li>Relatório e tarefas a cada encontro</li>
+          </ul>
+          <p class="plan__price">Valor apresentado na reunião, de acordo com o tamanho do escritório.</p>
+          <a class="btn" href="#agendar">Quero agendar minha reunião <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+        <div class="plan rv">
+          <h3>Full 360</h3>
+          <p>Para o escritório que quer aplicar a operação inteira da Laquila Advogados.</p>
+          <ul>
+            <li>Tudo da Estruturação de Marketing e Vendas</li>
+            <li>Gestão e planejamento estratégico</li>
+            <li>Acordos</li>
+            <li>Inteligência artificial na operação</li>
+          </ul>
+          <a class="btn btn--ghost" href="#agendar">Falar sobre o Full 360</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="perguntas" style="padding-top:0">
+    <div class="wrap faq">
+      <div class="head rv" style="margin:0">
+        <span class="eyebrow">Dúvidas</span>
+        <h2>O que os sócios perguntam antes de agendar.</h2>
+      </div>
+      <div class="faq__list rv">
+        <details open><summary>E se a pessoa que eu treinar sair do escritório?</summary><p>O processo fica escrito: roteiros de atendimento, script de fechamento, checklists e métricas. Quem entra depois aprende por esse material, e o escritório não recomeça do zero a cada troca.</p></details>
+        <details><summary>Quanto do meu tempo isso vai exigir?</summary><p>No começo você participa dos encontros, porque as decisões de oferta e de time são suas. A cada etapa instalada, uma parte do que hoje depende de você passa para o time.</p></details>
+        <details><summary>Isso é uma assessoria de marketing?</summary><p>Não. Na assessoria, a agência executa por você. Na estruturação o time é o seu: os especialistas montam o processo, treinam quem vai operar e acompanham a execução.</p></details>
+        <details><summary>Preciso ter equipe comercial?</summary><p>Não. Se hoje é o sócio quem atende, o diagnóstico mostra qual função contratar primeiro e como treinar essa pessoa.</p></details>
+        <details><summary>Como são os encontros?</summary><p>Por chamada de vídeo, individuais, com o especialista de cada área. Ficam gravados e cada um gera um relatório com as tarefas.</p></details>
+        <details><summary>Quanto custa?</summary><p>Depende do tamanho do escritório e do formato. O valor é apresentado na reunião, que não tem custo.</p></details>
+        <details><summary>Serve para a minha área do direito?</summary><p>Já atendemos escritórios de previdenciário, trabalhista e outras áreas de volume. Na reunião avaliamos se a sua tese se encaixa.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <span class="eyebrow rv">Próximo passo</span>
+      <h2 class="rv">Um escritório que vende <span class="gold">sem depender de uma pessoa só.</span></h2>
+      <p class="rv">Veja o que acontece depois que você preenche o formulário:</p>
+      <ol class="next rv">
+        <li><b>PASSO 1</b><strong>Um especialista chama você no WhatsApp</strong><span>Ele confirma os dados do escritório e combina o melhor horário para a reunião.</span></li>
+        <li><b>PASSO 2</b><strong>Vocês se reúnem por chamada de vídeo</strong><span>Você conta como o escritório capta, atende e fecha hoje, e onde sente que está perdendo contrato.</span></li>
+        <li><b>PASSO 3</b><strong>Você sai com o caminho desenhado</strong><span>O especialista mostra o que instalaria primeiro no seu escritório e qual formato faz sentido para o seu momento.</span></li>
+      </ol>
+      <a class="btn rv" href="#agendar">Quero agendar minha reunião <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <div class="ps rv">
+        <p><b>P.S.</b> Se você pulou direto para o fim: a Laquila Advogados fecha mais de 1.000 contratos por mês, há mais de 30 meses consecutivos, com um marketing e um comercial que rodam por processo, e o grupo já atendeu mais de 1.500 escritórios. Na estruturação, nossos especialistas instalam esse processo no seu escritório, junto com o seu time. O primeiro passo é a reunião com um especialista.</p>
+        <p>Enquanto nada muda, o escritório continua do tamanho do tempo que você consegue dar a ele, e a um pedido de demissão de perder boa parte dos contratos.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo" style="font-size:17px">LAQUILA <small>Educação</small></span>
+    <span>&copy; 2026 Grupo Laquila</span>
+  </div>
+</footer>
+
+<div class="bar"><a class="btn btn--full" href="#agendar">Agendar reunião</a></div>
+
+<script>
+// entrada suave ao rolar
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.parentElement.classList.contains('cards')||el.parentElement.classList.contains('steps')?(Array.prototype.indexOf.call(el.parentElement.children,el)%4)*70:0)+'ms';io.observe(el)});
+// barra do celular: aparece depois que o formulário sai da tela
+const form=document.getElementById('agendar'),bar=document.querySelector('.bar');
+new IntersectionObserver(([e])=>bar.classList.toggle('on',!e.isIntersecting)).observe(form);
+
+// depoimentos: toca um por vez, com controles depois do primeiro toque
+document.querySelectorAll('.dep').forEach(d=>{
+  const v=d.querySelector('video');
+  d.addEventListener('click',()=>{
+    if(!v.controls){v.controls=true;v.play().catch(()=>{})}
+  });
+  v.addEventListener('play',()=>{d.classList.add('is-playing');document.querySelectorAll('.dep video').forEach(o=>{if(o!==v)o.pause()})});
+  v.addEventListener('pause',()=>d.classList.remove('is-playing'));
+});
+const more=document.getElementById('deps-more');
+more&&more.addEventListener('click',()=>{document.getElementById('deps').classList.add('is-open');more.remove()});
+if(matchMedia("(max-width:640px)").matches)document.querySelectorAll("details[open]").forEach(d=>d.open=false);
+// números do topo: contagem quando entram na tela
+const fmt=n=>n.toLocaleString('pt-BR');
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const el=e.target,end=+el.dataset.count;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||end<10){el.textContent=fmt(end);return}
+  const t0=performance.now(),dur=1400;
+  const step=t=>{const p=Math.min(1,(t-t0)/dur),k=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(end*k));if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+// formulário em etapas; o envio ainda não está ligado a um CRM
+const steps=[...form.querySelectorAll('.fstep')],fsN=document.getElementById('fs-n'),fsBar=document.getElementById('fs-bar'),fsBack=document.getElementById('fs-back'),fsStatus=form.querySelector('.form__status');
+let cur=0;
+const go=(n,focus)=>{
+  cur=n;fsStatus.textContent='';
+  steps.forEach((st,i)=>{st.classList.toggle('is-on',i===n);st.inert=i!==n});
+  fsN.textContent=n+1;fsBar.style.width=((n+1)/steps.length*100)+'%';fsBack.hidden=n===0;
+  if(focus){const f=steps[n].querySelector('input:checked,input');f&&f.focus({preventScroll:true})}
+};
+steps.forEach((st,i)=>st.querySelectorAll('.chip input').forEach(r=>{
+  r.addEventListener('click',()=>setTimeout(()=>go(i+1,true),180));
+}));
+fsBack.addEventListener('click',()=>go(cur-1,true));
+form.addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const miss=steps.findIndex((st,i)=>i<steps.length-1&&!st.querySelector('input:checked'));
+  if(miss>-1){go(miss,true);fsStatus.textContent='Escolha uma opção para continuar.';return}
+  let first=null;
+  form.querySelectorAll('[required]').forEach(f=>{
+    const bad=!f.value.trim()||(f.type==='email'&&!/^\S+@\S+\.\S+$/.test(f.value))||(f.type==='tel'&&f.value.replace(/\D/g,'').length<10);
+    f.setAttribute('aria-invalid',bad?'true':'false'); if(bad&&!first)first=f;
+  });
+  if(first){fsStatus.textContent='Preencha os campos destacados.';first.focus();return}
+  fsStatus.textContent='Rascunho: o envio ainda será conectado ao CRM da Laquila.';
+});
+</script>
+</body>
+</html>
