@@ -712,6 +712,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .pop__x svg{width:14px;height:14px}
 @media (max-width:640px){.pop{padding:14px}.pop__box{padding:34px 22px 24px;gap:14px}.pop__logo{width:108px}.pop__box > p{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.pop,.pop__box{transition:none}}
+.logo{align-items:center}
+.logo img{height:40px;width:auto;display:block}
+.logo--foot img{height:34px}
+@media (max-width:640px){.logo img{height:32px}.logo--foot img{height:30px}}
 </style>
 </head>
 <body>
@@ -725,7 +729,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 <header class="nav">
   <div class="wrap nav__in">
-    <a class="logo" href="#topo">LAQUILA <small>Educação</small></a>
+    <a class="logo" href="#topo" aria-label="Grupo Laquila, início"><img src="img/logo-grupo-laquila-horizontal.png" alt="Grupo Laquila" width="534" height="120"></a>
     <nav class="nav__links" aria-label="Principal">
       <a href="#dores">O problema</a>
       <a href="#case">Nosso case</a>
@@ -1184,7 +1188,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 <footer>
   <div class="wrap">
-    <span class="logo" style="font-size:17px">LAQUILA <small>Educação</small></span>
+    <span class="logo logo--foot"><img src="img/logo-grupo-laquila-horizontal.png" alt="Grupo Laquila" width="534" height="120"></span>
     <span>&copy; 2026 Grupo Laquila</span>
   </div>
 </footer>
