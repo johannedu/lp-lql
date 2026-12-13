@@ -697,6 +697,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .feat__ask{font:700 clamp(20px,2.1vw,26px)/1.25 var(--display);letter-spacing:-.02em;color:var(--light-ink)}
 @media (max-width:640px){.feat__ask{font-size:19px}}
 #provas,#instalamos{padding-top:0}
+.pop{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(4,5,7,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:opacity .3s ease}
+.pop[hidden]{display:none}
+.pop.is-on{opacity:1}
+.pop__box{position:relative;width:min(100%,480px);max-height:calc(100dvh - 40px);overflow:auto;border-radius:24px;padding:40px 34px 30px;text-align:center;display:grid;gap:18px;justify-items:center;border:1px solid rgba(233,180,76,.45);background:radial-gradient(120% 70% at 50% 0%,rgba(233,180,76,.16),transparent 60%),linear-gradient(180deg,#191c22,#101216);box-shadow:0 40px 90px -30px rgba(0,0,0,.9);transform:translateY(16px) scale(.97);transition:transform .35s cubic-bezier(.2,.8,.2,1);outline:0}
+.pop.is-on .pop__box{transform:none}
+.pop__logo{width:132px;height:auto}
+.pop__box h2{font-size:clamp(22px,2.6vw,27px);line-height:1.18;letter-spacing:-.02em}
+.pop__box h2 span{display:block;color:var(--gold);margin-top:6px}
+.pop__box > p{color:var(--muted);font-size:16px;line-height:1.5}
+.pop__note{font-size:13px!important;color:var(--dim)!important}
+.pop__x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:color .2s,border-color .2s}
+.pop__x:hover{color:var(--ink);border-color:rgba(233,180,76,.5)}
+.pop__x svg{width:14px;height:14px}
+@media (max-width:640px){.pop{padding:14px}.pop__box{padding:34px 22px 24px;gap:14px}.pop__logo{width:108px}.pop__box > p{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.pop,.pop__box{transition:none}}
 </style>
 </head>
 <body>
@@ -1176,6 +1191,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 <div class="bar"><a class="btn btn--full" href="#agendar">Agendar reunião</a></div>
 
+<div class="pop" id="pop" hidden>
+  <div class="pop__box" role="dialog" aria-modal="true" aria-labelledby="pop-t" tabindex="-1">
+    <button class="pop__x" type="button" id="pop-x" aria-label="Fechar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <img class="pop__logo" src="img/logo-grupo-laquila.png" alt="Grupo Laquila" width="400" height="339">
+    <h2 id="pop-t">Antes de continuar, responda uma pergunta: <span>se o seu melhor vendedor sair amanhã, o escritório continua fechando contrato?</span></h2>
+    <p>Se a resposta não vier com segurança, uma conversa com um especialista da Laquila mostra onde o seu comercial depende de uma pessoa só e como resolver.</p>
+    <a class="btn btn--full" href="#agendar" id="pop-go">Falar com um especialista <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    <p class="pop__note">Conversa individual · Mais de 1.500 escritórios atendidos</p>
+  </div>
+</div>
 <script>
 // entrada suave ao rolar
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
@@ -1232,6 +1257,28 @@ form.addEventListener('submit',ev=>{
   if(first){fsStatus.textContent='Preencha os campos destacados.';first.focus();return}
   fsStatus.textContent='Rascunho: o envio ainda será conectado ao CRM da Laquila.';
 });
+// pop-up: aparece uma vez, depois de 25 s na página
+(()=>{
+  const pop=document.getElementById('pop');if(!pop)return;
+  const box=pop.querySelector('.pop__box');let last=null,sent=false;
+  form.addEventListener('submit',()=>{if(/Rascunho|enviad/i.test(fsStatus.textContent))sent=true});
+  const seen=()=>{try{return sessionStorage.getItem('lql-pop')}catch(e){return null}};
+  const close=()=>{pop.classList.remove('is-on');document.documentElement.style.overflow='';setTimeout(()=>{pop.hidden=true},300);last&&last.focus&&last.focus({preventScroll:true})};
+  const open=()=>{
+    if(seen()||sent)return;
+    // não interrompe quem está preenchendo o formulário ou assistindo a um vídeo
+    const busy=form.contains(document.activeElement)||[...document.querySelectorAll('video')].some(v=>!v.paused);
+    if(busy){setTimeout(open,8000);return}
+    try{sessionStorage.setItem('lql-pop','1')}catch(e){}
+    last=document.activeElement;pop.hidden=false;document.documentElement.style.overflow='hidden';
+    void pop.offsetWidth;pop.classList.add('is-on');box.focus({preventScroll:true});
+  };
+  setTimeout(open,25000);
+  document.getElementById('pop-x').addEventListener('click',close);
+  pop.addEventListener('click',e=>{if(e.target===pop)close()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden)close()});
+  document.getElementById('pop-go').addEventListener('click',()=>{last=null;close()});
+})();
 </script>
 </body>
 </html>
