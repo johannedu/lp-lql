@@ -440,7 +440,7 @@ footer{padding:22px 0 30px;border-top:1px solid var(--line);font-size:13px;color
   const trail=document.getElementById('trail');
   if(trail){
     const ts=[...trail.querySelectorAll('.tstep')];let tick=false;
-    const run=()=>{tick=false;const r=trail.getBoundingClientRect(),mark=innerHeight*.62;
+    const run=()=>{tick=false;const r=trail.getBoundingClientRect(),falta=document.documentElement.scrollHeight-(scrollY+innerHeight),mark=innerHeight*.62+Math.max(0,innerHeight*.38-falta); // perto do fim da página a marca desce até a base da tela
       trail.style.setProperty('--p',Math.max(0,Math.min(1,(mark-r.top)/r.height)).toFixed(3));
       ts.forEach(t=>{const d=t.querySelector('.tstep__dot').getBoundingClientRect();t.classList.toggle('is-on',d.top+d.height/2<mark)})};
     addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
