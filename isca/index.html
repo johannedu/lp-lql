@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dossiê 1.000 contratos | Grupo Laquila</title>
+<meta name="description" content="Material gratuito: o que a Laquila Advogados faz no marketing e no comercial para fechar mais de 1.000 contratos por mês.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#08090b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08090b; --bg-2:#111317; --line:#262a31; --line-2:#343943;
+  --ink:#f4f1ea; --muted:#a3a7b0; --dim:#6f747e;
+  --gold:#e9b44c; --gold-2:#f6d488; --gold-ink:#1a1204; --red:#e5533d;
+  --r:14px; --r-sm:10px;
+  --display:"Archivo",system-ui,sans-serif; --text:"Figtree",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--text);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0}
+ul,ol{list-style:none;margin:0;padding:0}
+button,input{font:inherit;color:inherit}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(100% - 40px,1140px);margin-inline:auto}
+
+/* faixa de terminal no topo */
+.tape{border-bottom:1px solid rgba(233,180,76,.25);background:#0c0d10;overflow:hidden;white-space:nowrap}
+.tape div{display:inline-flex;gap:40px;padding:9px 0;font:500 12px/1 var(--mono);letter-spacing:.06em;color:var(--gold-2);animation:tape 38s linear infinite}
+.tape span::before{content:"▮ ";color:var(--gold)}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+/* hero */
+.hero{position:relative;isolation:isolate;padding:34px 0 76px}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(70% 60% at 75% 20%,rgba(233,180,76,.2),transparent 65%),radial-gradient(50% 50% at 0% 90%,rgba(233,180,76,.08),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(80% 70% at 50% 30%,#000,transparent);mask-image:radial-gradient(80% 70% at 50% 30%,#000,transparent)}
+.logo img{height:40px;width:auto}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:center;margin-top:26px}
+.tag{display:inline-flex;align-items:center;gap:9px;font:700 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);padding:9px 13px;border-radius:6px;border:1px dashed rgba(233,180,76,.55);background:rgba(233,180,76,.08)}
+.tag i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.2);animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+h1{font:900 clamp(32px,4.1vw,52px)/1.02 var(--display);letter-spacing:-.04em;font-stretch:94%;margin-top:20px}
+h1 .gold{display:inline-block;background:linear-gradient(180deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .free{position:relative;white-space:nowrap}
+h1 .free::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.04em;height:.16em;background:var(--gold);border-radius:2px;transform:scaleX(0);transform-origin:left;animation:underline .7s var(--ease) .9s forwards;z-index:-1;opacity:.85}
+@keyframes underline{to{transform:scaleX(1)}}
+.sub{margin-top:16px;color:var(--muted);font-size:17.5px;max-width:54ch}
+.sub b{color:var(--ink);font-weight:600}
+
+/* formulário */
+.form{margin-top:22px;display:grid;gap:12px;max-width:520px}
+.form__row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field input{height:56px;width:100%;padding:0 16px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:rgba(13,15,18,.9);color:var(--ink);font:400 16.5px/1 var(--text);transition:border-color .2s,box-shadow .2s}
+.field input::placeholder{color:var(--dim)}
+.field input:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,180,76,.18)}
+.field input[aria-invalid="true"]{border-color:var(--red)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:60px;padding:0 28px;border:0;border-radius:var(--r-sm);cursor:pointer;text-decoration:none;width:100%;
+  font:700 17px/1 var(--text);color:var(--gold-ink);background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 18px 40px -16px rgba(233,180,76,.9);transition:transform .15s,filter .2s}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn:active{transform:scale(.985)}
+.btn svg{width:18px;height:18px}
+.btn.is-hot{animation:hot 1s var(--ease) 3}
+@keyframes hot{50%{box-shadow:0 0 0 10px rgba(233,180,76,.25),0 18px 40px -16px rgba(233,180,76,.9);transform:scale(1.02)}}
+.err{min-height:1.2em;font-size:13.5px;color:#f08a78}
+.fine{font-size:13.5px;color:var(--dim)}
+.sent{margin-top:28px;max-width:520px;border:1px solid rgba(233,180,76,.5);border-radius:var(--r);padding:24px;background:linear-gradient(140deg,rgba(233,180,76,.14),rgba(233,180,76,.02) 60%),var(--bg-2);display:grid;gap:14px}
+.sent h2{font:800 24px/1.15 var(--display);letter-spacing:-.02em}
+.sent p{color:var(--muted)}
+.sent .draft{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
+
+/* dossiê */
+.dossier{position:relative;justify-self:center;width:min(100%,400px);aspect-ratio:3/4;perspective:1200px}
+.dossier__stack{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-14deg)) rotateZ(-2deg);transition:transform .25s ease-out}
+.sheet{position:absolute;inset:0;border-radius:10px;background:#e9e4d6;box-shadow:0 30px 70px -20px rgba(0,0,0,.9)}
+.sheet--3{transform:translate3d(26px,22px,-40px) rotate(4deg);background:#c9c3b2}
+.sheet--2{transform:translate3d(13px,11px,-20px) rotate(2deg);background:#d9d3c3}
+.cover{position:absolute;inset:0;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#17191e,#0b0c0f);border:1px solid rgba(233,180,76,.55);padding:30px 28px;display:grid;grid-template-rows:auto 1fr auto;color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.95),inset 0 0 0 6px rgba(233,180,76,.06)}
+.cover::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 50% at 100% 0%,rgba(233,180,76,.25),transparent 70%)}
+.cover > *{position:relative}
+.cover__top{display:flex;justify-content:space-between;align-items:center;font:700 11px/1 var(--mono);letter-spacing:.12em;color:var(--gold-2)}
+.cover__mid{align-self:center;display:grid;gap:14px}
+.cover__mid small{font:700 12px/1 var(--mono);letter-spacing:.2em;color:var(--gold)}
+.cover__mid b{font:900 clamp(60px,9vw,92px)/.86 var(--display);letter-spacing:-.05em;background:linear-gradient(180deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover__mid span{font:700 clamp(19px,2.3vw,24px)/1.15 var(--display);letter-spacing:-.02em}
+.cover__bars{display:grid;gap:8px}
+.cover__bars i{display:block;height:9px;border-radius:2px;background:rgba(244,241,234,.14)}
+.cover__bars i:nth-child(2){width:78%}.cover__bars i:nth-child(3){width:56%}
+.stamp{position:absolute;right:18px;top:62px;font:700 clamp(18px,2.4vw,24px)/1 var(--mono);letter-spacing:.1em;padding:9px 13px;border:3px solid currentColor;border-radius:6px;transform:rotate(-12deg)}
+.stamp--old{color:rgba(229,83,61,.75);animation:fade .4s ease 1.1s forwards}
+.stamp--old::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:3px;background:currentColor;transform:scaleX(0);transform-origin:left;animation:strike .35s ease .7s forwards}
+@keyframes strike{to{transform:scaleX(1)}}
+@keyframes fade{to{opacity:.28}}
+.stamp--new{right:auto;top:auto;left:22px;bottom:84px;color:#4ade80;transform:rotate(8deg) scale(2.4);opacity:0;animation:slam .45s cubic-bezier(.3,1.6,.5,1) 1.4s forwards;text-shadow:0 0 18px rgba(74,222,128,.5);background:rgba(8,9,11,.6)}
+@keyframes slam{to{transform:rotate(8deg) scale(1);opacity:1}}
+.glow{position:absolute;inset:-12% -8%;z-index:-1;background:radial-gradient(closest-side,rgba(233,180,76,.35),transparent);filter:blur(20px);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55;transform:scale(.95)}}
+
+/* números */
+.strip{border-block:1px solid rgba(233,180,76,.22);background:rgba(17,19,23,.7)}
+.strip ul{display:grid;grid-template-columns:repeat(3,1fr)}
+.strip li{padding:26px 20px;text-align:center;display:grid;gap:6px;justify-items:center}
+.strip li + li{border-left:1px solid var(--line)}
+.strip b{font:900 clamp(32px,4.4vw,54px)/1 var(--display);letter-spacing:-.04em;background:linear-gradient(180deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.strip span{font-size:14.5px;color:var(--muted);max-width:24ch;line-height:1.35}
+
+/* capítulos com prévia */
+.inside{padding:80px 0}
+.eyebrow{display:block;font:700 12.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+h2{font:800 clamp(28px,4vw,44px)/1.06 var(--display);letter-spacing:-.035em}
+.inside__head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;margin-bottom:30px}
+.inside__head p{color:var(--muted);margin-top:12px;max-width:54ch}
+.meter{min-width:240px;display:grid;gap:8px}
+.meter span{font:700 12.5px/1 var(--mono);letter-spacing:.06em;color:var(--gold-2);display:flex;justify-content:space-between}
+.meter div{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold-2),var(--gold));box-shadow:0 0 14px rgba(233,180,76,.8);transition:width .5s var(--ease)}
+.chaps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.chap{position:relative;text-align:left;border:1px solid var(--line);border-radius:var(--r);background:var(--bg-2);padding:24px;display:grid;gap:14px;align-content:start;cursor:pointer;transition:border-color .25s,transform .25s var(--ease),background .3s;min-height:268px;width:100%}
+.chap:hover{border-color:rgba(233,180,76,.5);transform:translateY(-4px)}
+.chap:focus-visible{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,180,76,.2)}
+.chap__n{font:900 44px/.9 var(--display);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px rgba(233,180,76,.45);transition:color .4s}
+.chap h3{font:700 21px/1.18 var(--display);letter-spacing:-.02em}
+.chap__body{position:relative;min-height:110px}
+.bars{display:grid;gap:9px;transition:opacity .3s}
+.bars i{display:block;height:11px;border-radius:2px;background:repeating-linear-gradient(90deg,#3a3f48 0 14px,#2b2f36 14px 18px);animation:scan 2.4s linear infinite}
+.bars i:nth-child(2){width:86%}.bars i:nth-child(3){width:64%}.bars i:nth-child(4){width:74%}
+@keyframes scan{to{background-position:36px 0}}
+.topics{position:absolute;inset:0;display:grid;gap:7px;align-content:start;opacity:0;pointer-events:none}
+.topics li{position:relative;padding-left:18px;font-size:15px;line-height:1.35;color:var(--ink);opacity:0;transform:translateY(6px)}
+.topics li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:2px;background:var(--gold)}
+.chap__cta{font:700 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);display:flex;align-items:center;gap:8px;margin-top:auto}
+.chap__cta svg{width:14px;height:14px}
+.chap.is-open{border-color:rgba(233,180,76,.6);background:linear-gradient(160deg,rgba(233,180,76,.1),transparent 55%),var(--bg-2)}
+.chap.is-open .chap__n{color:var(--gold);-webkit-text-stroke:0}
+.chap.is-open .bars{opacity:0}
+.chap.is-open .topics{opacity:1}
+.chap.is-open .topics li{opacity:1;transform:none;transition:opacity .35s,transform .35s var(--ease)}
+.chap.is-open .topics li:nth-child(2){transition-delay:.12s}
+.chap.is-open .topics li:nth-child(3){transition-delay:.24s}
+.chap.is-open .chap__cta{color:#4ade80}
+.unlock{margin-top:26px;border:1px dashed rgba(233,180,76,.5);border-radius:var(--r);padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:rgba(233,180,76,.05)}
+.unlock p{font:700 clamp(18px,2vw,22px)/1.25 var(--display);letter-spacing:-.015em;max-width:30ch}
+.unlock .btn{width:auto}
+
+/* prova */
+.proof{padding:0 0 80px}
+.proof__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.vid{display:grid;gap:10px;align-content:start}
+.dep{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:1px solid var(--line-2);background:#0d0f12;cursor:pointer;transition:border-color .2s,transform .25s var(--ease)}
+.dep:hover{border-color:rgba(233,180,76,.6);transform:translateY(-3px)}
+.dep video{width:100%;height:100%;object-fit:cover}
+.dep__play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--gold-ink);pointer-events:none;transition:opacity .2s}
+.dep__play svg{width:22px;height:22px;margin-left:3px}
+.dep.is-playing .dep__play{opacity:0}
+.vid figcaption{font:700 15.5px/1.25 var(--display);letter-spacing:-.01em;color:var(--gold-2)}
+
+.last{padding:70px 0;border-top:1px solid rgba(233,180,76,.22);text-align:center;background:radial-gradient(60% 100% at 50% 100%,rgba(233,180,76,.14),transparent 70%)}
+.last h2{max-width:20ch;margin-inline:auto}
+.last p{color:var(--muted);margin:14px auto 26px;max-width:46ch}
+.last .btn{width:auto}
+footer{padding:20px 0 96px;font-size:13px;color:var(--dim);text-align:center;border-top:1px solid var(--line)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(8,9,11,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s var(--ease);display:none}
+.bar.on{transform:none}
+.toast{position:fixed;left:50%;bottom:26px;z-index:60;transform:translate(-50%,30px);opacity:0;pointer-events:none;padding:13px 18px;border-radius:99px;background:#101216;border:1px solid rgba(74,222,128,.5);color:#bbf7d0;font:600 14.5px/1.2 var(--text);box-shadow:0 20px 40px -16px rgba(0,0,0,.9);transition:opacity .3s,transform .3s var(--ease);white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:980px){
+  .hero__grid{grid-template-columns:1fr;gap:40px}
+  .dossier{order:-1;width:min(72%,300px)}
+  .chaps{grid-template-columns:1fr 1fr}
+  .proof__grid{grid-template-columns:1fr 1fr}
+  .inside__head{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{width:min(100% - 32px,1140px)}
+  .hero{padding:22px 0 48px}
+  .logo img{height:32px}
+  .hero__grid{margin-top:22px;gap:26px}
+  .dossier{width:min(58%,220px)}
+  .cover{padding:18px 16px}
+  .stamp{top:40px;right:10px;border-width:2px;padding:5px 7px;font-size:13px}
+  .stamp--new{top:auto;bottom:52px;left:12px}
+  .sub{font-size:16.5px}
+  .form__row{grid-template-columns:1fr}
+  .strip li{padding:18px 8px}
+  .strip span{font-size:12.5px}
+  .inside{padding:52px 0}
+  .chaps{grid-template-columns:1fr;gap:10px}
+  .chap{min-height:0;padding:18px;gap:10px;grid-template-columns:auto 1fr;column-gap:14px}
+  .chap__n{font-size:34px;grid-row:1}
+  .chap h3{font-size:18.5px;align-self:center}
+  .chap__body,.chap__cta{grid-column:1/-1}
+  .chap__body{min-height:96px}
+  .unlock{padding:18px}
+  .unlock .btn,.last .btn{width:100%}
+  .proof{padding-bottom:52px}
+  .proof__grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-16px;padding:0 16px 6px}
+  .proof__grid::-webkit-scrollbar{display:none}
+  .vid{flex:0 0 62%;scroll-snap-align:center}
+  .last{padding:52px 0}
+  .bar{display:block}
+  .toast{bottom:86px}
+}
+@media (max-width:640px){
+  .dossier{width:min(46%,176px)}
+  .cover{padding:14px 13px}
+  .cover__top{font-size:8px}
+  .cover__mid{gap:6px}
+  .cover__mid small{font-size:9px}
+  .cover__mid b{font-size:46px}
+  .cover__mid span{font-size:12.5px}
+  .cover__bars{display:none}
+  .stamp--old{display:none}
+  .stamp--new{bottom:12px;left:10px;font-size:12px;padding:4px 7px}
+  h1{font-size:30px}
+  .sub{font-size:16px;margin-top:12px}
+  .form{margin-top:16px}
+  .hero__grid{gap:18px;margin-top:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .stamp--new{opacity:1;transform:rotate(8deg)}
+  h1 .free::after{transform:scaleX(1)}
+}
+</style>
+</head>
+<body>
+<div class="tape" aria-hidden="true"><div>
+  <span>ARQUIVO INTERNO · LAQUILA ADVOGADOS</span><span>+1.000 CONTRATOS POR MÊS HÁ MAIS DE 30 MESES CONSECUTIVOS</span><span>STATUS: LIBERADO PARA ADVOGADOS</span><span>ACESSO GRATUITO</span>
+  <span>ARQUIVO INTERNO · LAQUILA ADVOGADOS</span><span>+1.000 CONTRATOS POR MÊS HÁ MAIS DE 30 MESES CONSECUTIVOS</span><span>STATUS: LIBERADO PARA ADVOGADOS</span><span>ACESSO GRATUITO</span>
+</div></div>
+
+<main>
+  <section class="hero" id="topo">
+    <div class="wrap">
+      <span class="logo"><img src="../img/logo-grupo-laquila-horizontal.png" alt="Grupo Laquila" width="534" height="120"></span>
+      <div class="hero__grid">
+        <div>
+          <span class="tag"><i></i>Arquivo interno · liberado de graça</span>
+          <h1>O que fazemos dentro do nosso escritório para fechar <span class="gold" id="scr" data-text="mais de 1.000 contratos por mês.">mais de 1.000 contratos por mês.</span> <span class="free">De graça</span> para você.</h1>
+          <p class="sub">Reunimos em um dossiê o caminho que a Laquila Advogados usa <b>do anúncio até o contrato assinado</b>. É o que roda no nosso escritório todos os dias, escrito para outro advogado aplicar.</p>
+
+          <form class="form" id="form" novalidate>
+            <div class="form__row">
+              <div class="field"><input id="f-nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" aria-label="Seu nome"></div>
+              <div class="field"><input id="f-zap" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="WhatsApp com DDD" aria-label="WhatsApp com DDD"></div>
+            </div>
+            <button class="btn" type="submit" id="go">Quero o dossiê de graça <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+            <p class="err" role="alert" id="err"></p>
+            <p class="fine">Enviamos pelo WhatsApp. Seus dados são usados só para isso e para o contato da Laquila.</p>
+          </form>
+
+          <div class="sent" id="sent" hidden tabindex="-1">
+            <h2 id="sent-t">Pronto. O dossiê é seu.</h2>
+            <p>Ele chega no WhatsApp que você informou. Enquanto isso, responda 7 perguntas e descubra se o seu escritório já tem perfil para instalar esse processo com os nossos especialistas.</p>
+            <a class="btn" href="../quiz/index.html">Fazer o diagnóstico em 1 minuto <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <p class="draft">Rascunho: o envio do material e o registro do contato ainda serão conectados ao WhatsApp e ao CRM da Laquila.</p>
+          </div>
+        </div>
+
+        <div class="dossier" id="dossier" aria-hidden="true">
+          <span class="glow"></span>
+          <div class="dossier__stack">
+            <div class="sheet sheet--3"></div>
+            <div class="sheet sheet--2"></div>
+            <div class="cover">
+              <div class="cover__top"><span>LAQUILA ADVOGADOS</span><span>Nº 001</span></div>
+              <div class="cover__mid">
+                <small>DOSSIÊ</small>
+                <b>1.000</b>
+                <span>contratos por mês: como o nosso escritório faz</span>
+              </div>
+              <div class="cover__bars"><i></i><i></i><i></i></div>
+              <span class="stamp stamp--old">CONFIDENCIAL</span>
+              <span class="stamp stamp--new">LIBERADO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip">
+    <div class="wrap">
+      <ul>
+        <li><b>+<span data-count="1000">1.000</span></b><span>contratos por mês na Laquila Advogados</span></li>
+        <li><b>+<span data-count="30">30</span></b><span>meses consecutivos nesse patamar</span></li>
+        <li><b>+<span data-count="1500">1.500</span></b><span>escritórios de advocacia já atendidos pelo grupo</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="inside" id="dentro">
+    <div class="wrap">
+      <div class="inside__head">
+        <div>
+          <span class="eyebrow">O que tem dentro</span>
+          <h2>Seis capítulos. Toque em cada um para espiar.</h2>
+          <p>Cada cartão abre uma prévia do que o capítulo cobre. O conteúdo completo está no dossiê.</p>
+        </div>
+        <div class="meter" aria-live="polite"><span><em style="font-style:normal">Prévias abertas</em><b id="m-n">0 de 6</b></span><div><i id="m-bar"></i></div></div>
+      </div>
+
+      <div class="chaps" id="chaps">
+        <button class="chap" type="button" aria-expanded="false">
+          <span class="chap__n">01</span><h3>O anúncio que traz cliente com perfil</h3>
+          <div class="chap__body"><div class="bars"><i></i><i></i><i></i><i></i></div>
+            <ul class="topics"><li>Como definimos a oferta antes de gravar</li><li>O que entra no criativo</li><li>Como lemos o resultado de uma campanha</li></ul></div>
+          <span class="chap__cta">Toque para espiar</span>
+        </button>
+        <button class="chap" type="button" aria-expanded="false">
+          <span class="chap__n">02</span><h3>A primeira resposta ao lead</h3>
+          <div class="chap__body"><div class="bars"><i></i><i></i><i></i><i></i></div>
+            <ul class="topics"><li>Em quanto tempo respondemos</li><li>O que perguntamos primeiro</li><li>Como separamos quem tem caso de quem não tem</li></ul></div>
+          <span class="chap__cta">Toque para espiar</span>
+        </button>
+        <button class="chap" type="button" aria-expanded="false">
+          <span class="chap__n">03</span><h3>O fechamento sem depender do sócio</h3>
+          <div class="chap__body"><div class="bars"><i></i><i></i><i></i><i></i></div>
+            <ul class="topics"><li>O papel do closer</li><li>Como apresentamos os honorários</li><li>O que fazemos quando o cliente pede para pensar</li></ul></div>
+          <span class="chap__cta">Toque para espiar</span>
+        </button>
+        <button class="chap" type="button" aria-expanded="false">
+          <span class="chap__n">04</span><h3>Do contrato assinado ao protocolo</h3>
+          <div class="chap__body"><div class="bars"><i></i><i></i><i></i><i></i></div>
+            <ul class="topics"><li>A coleta de documentos</li><li>A entrevista com o cliente</li><li>Como a petição já sai com as informações prontas</li></ul></div>
+          <span class="chap__cta">Toque para espiar</span>
+        </button>
+        <button class="chap" type="button" aria-expanded="false">
+          <span class="chap__n">05</span><h3>Os números que olhamos toda semana</h3>
+          <div class="chap__body"><div class="bars"><i></i><i></i><i></i><i></i></div>
+            <ul class="topics"><li>Custo por lead e custo por contrato</li><li>Tempo de espera do lead</li><li>Taxa de fechamento por pessoa</li></ul></div>
+          <span class="chap__cta">Toque para espiar</span>
+        </button>
+        <button class="chap" type="button" aria-expanded="false">
+          <span class="chap__n">06</span><h3>A rotina que mantém o time no processo</h3>
+          <div class="chap__body"><div class="bars"><i></i><i></i><i></i><i></i></div>
+            <ul class="topics"><li>O que é cobrado e de quem</li><li>Como treinamos quem entra</li><li>O que acontece quando alguém sai</li></ul></div>
+          <span class="chap__cta">Toque para espiar</span>
+        </button>
+      </div>
+
+      <div class="unlock">
+        <p id="unlock-t">Isto é só a prévia. O passo a passo de cada capítulo está no dossiê.</p>
+        <a class="btn" href="#topo" data-cta>Liberar o dossiê completo <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof">
+    <div class="wrap">
+      <span class="eyebrow">Quem já aplicou com a gente</span>
+      <h2>Sócios de escritórios contam o que mudou.</h2>
+      <div class="proof__grid">
+        <figure class="vid"><div class="dep"><video src="../depoimentos/dep-04.mp4" poster="../depoimentos/dep-04.jpg" preload="none" playsinline aria-label="Depoimento em vídeo"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><figcaption>De 80 para mais de 500 contratos por mês</figcaption></figure>
+        <figure class="vid"><div class="dep"><video src="../depoimentos/destaque.mp4" poster="../depoimentos/destaque.jpg" preload="none" playsinline aria-label="Depoimento em vídeo"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><figcaption>29 contratos nos primeiros 12 dias</figcaption></figure>
+        <figure class="vid"><div class="dep"><video src="../depoimentos/dep-11.mp4" poster="../depoimentos/dep-11.jpg" preload="none" playsinline aria-label="Depoimento em vídeo"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><figcaption>Média de 100 contratos por mês</figcaption></figure>
+        <figure class="vid"><div class="dep"><video src="../depoimentos/dep-01.mp4" poster="../depoimentos/dep-01.jpg" preload="none" playsinline aria-label="Depoimento em vídeo"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><figcaption>90 contratos no primeiro mês</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="last">
+    <div class="wrap">
+      <h2>O dossiê não custa nada. Continuar sem processo custa.</h2>
+      <p>Deixe o seu WhatsApp e receba o material que mostra como o nosso escritório fecha mais de 1.000 contratos por mês.</p>
+      <a class="btn" href="#topo" data-cta>Quero o dossiê de graça <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Grupo Laquila</div></footer>
+<div class="bar" id="bar"><a class="btn" href="#topo" data-cta>Quero o dossiê de graça</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+  const CONFIG={envioUrl:''}; // endpoint do CRM / disparo do WhatsApp (vazio = não envia nada)
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // título: o trecho dourado "decodifica" ao abrir
+  const scr=document.getElementById('scr'),alvo=scr.dataset.text,sym='█▓▒░#%&0123456789';
+  if(!calm){let f=0;const tot=26;const id=setInterval(()=>{f++;
+    scr.textContent=[...alvo].map((c,i)=>c===' '?' ':(i<alvo.length*f/tot?c:sym[Math.floor(Math.random()*sym.length)])).join('');
+    if(f>=tot){clearInterval(id);scr.textContent=alvo}},38)}
+
+  // dossiê acompanha o mouse
+  const dos=document.getElementById('dossier'),st=dos.querySelector('.dossier__stack');
+  if(!calm&&matchMedia('(hover:hover)').matches){
+    addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+      st.style.setProperty('--ry',(-14+x*16)+'deg');st.style.setProperty('--rx',(6-y*12)+'deg')},{passive:true})}
+
+  // números: contagem ao entrar na tela
+  const fmt=n=>n.toLocaleString('pt-BR');
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+    const el=e.target,end=+el.dataset.count;if(calm){el.textContent=fmt(end);return}
+    const t0=performance.now(),step=t=>{const p=Math.min(1,(t-t0)/1300),k=1-Math.pow(1-p,3);el.textContent=fmt(Math.round(end*k));if(p<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step)}),{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+  // capítulos: cada toque abre uma prévia e enche o medidor
+  const chaps=[...document.querySelectorAll('.chap')],mN=document.getElementById('m-n'),mBar=document.getElementById('m-bar'),toast=document.getElementById('toast');
+  let tId;const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(tId);tId=setTimeout(()=>toast.classList.remove('on'),2600)};
+  chaps.forEach(c=>c.addEventListener('click',()=>{
+    if(c.classList.contains('is-open'))return;
+    c.classList.add('is-open');c.setAttribute('aria-expanded','true');
+    c.querySelector('.chap__cta').textContent='Prévia aberta · o resto está no dossiê';
+    const n=chaps.filter(x=>x.classList.contains('is-open')).length;
+    mN.textContent=n+' de '+chaps.length;mBar.style.width=(n/chaps.length*100)+'%';
+    if(n===chaps.length){
+      document.getElementById('unlock-t').textContent='Você abriu as seis prévias. Falta só o conteúdo completo.';
+      document.querySelectorAll('[data-cta]').forEach(b=>{b.classList.remove('is-hot');void b.offsetWidth;b.classList.add('is-hot')});
+      say('Seis de seis. O dossiê completo está liberado para você.');
+    }else if(n===3){say('Metade das prévias abertas.')}
+  }));
+
+  // formulário
+  const form=document.getElementById('form'),err=document.getElementById('err'),zap=document.getElementById('f-zap'),nome=document.getElementById('f-nome');
+  const mask=v=>{const d=v.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'').slice(0,11);
+    if(d.length<3)return d;if(d.length<7)return `(${d.slice(0,2)}) ${d.slice(2)}`;
+    return d.length<11?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`};
+  zap.addEventListener('input',()=>{zap.value=mask(zap.value)});
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const okN=nome.value.trim().length>=3,d=zap.value.replace(/\D/g,''),okZ=d.length===10||d.length===11;
+    nome.setAttribute('aria-invalid',String(!okN));zap.setAttribute('aria-invalid',String(!okZ));
+    if(!okN||!okZ){err.textContent=!okN?'Digite o seu nome.':'Digite o WhatsApp com DDD.';(!okN?nome:zap).focus();return}
+    err.textContent='';
+    const lead={nome:nome.value.trim(),whatsapp:zap.value,origem:'isca-dossie',previas:chaps.filter(x=>x.classList.contains('is-open')).length};
+    try{sessionStorage.setItem('lql-isca',JSON.stringify(lead))}catch(x){}
+    if(CONFIG.envioUrl){fetch(CONFIG.envioUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(lead),keepalive:true}).catch(()=>{})}
+    form.hidden=true;const s=document.getElementById('sent');s.hidden=false;
+    document.getElementById('sent-t').textContent='Pronto, '+lead.nome.split(/\s+/)[0]+'. O dossiê é seu.';
+    document.getElementById('bar').remove();s.focus({preventScroll:true});s.scrollIntoView({block:'center'});
+  });
+  document.querySelectorAll('[data-cta]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{if(!form.hidden)nome.focus({preventScroll:true})},500)));
+
+  // barra do celular aparece quando o formulário sai da tela
+  const bar=document.getElementById('bar');
+  new IntersectionObserver(([e])=>{const b=document.getElementById('bar');b&&b.classList.toggle('on',!e.isIntersecting)}).observe(form);
+
+  // vídeos: um por vez
+  document.querySelectorAll('.dep').forEach(dep=>{const v=dep.querySelector('video');
+    dep.addEventListener('click',()=>{if(!v.controls){v.controls=true;v.play().catch(()=>{})}});
+    v.addEventListener('play',()=>{dep.classList.add('is-playing');document.querySelectorAll('.dep video').forEach(o=>{if(o!==v)o.pause()})});
+    v.addEventListener('pause',()=>dep.classList.remove('is-playing'))});
+})();
+</script>
+</body>
+</html>
