@@ -716,6 +716,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .logo img{height:40px;width:auto;display:block}
 .logo--foot img{height:34px}
 @media (max-width:640px){.logo img{height:32px}.logo--foot img{height:30px}}
+/* mentiras: carimbo FALSO */
+.lie{position:relative;overflow:hidden}
+.lie::before{content:"FALSO";position:absolute;right:18px;top:16px;font:900 26px/1 var(--display);letter-spacing:.06em;color:#ff5a45;border:3px solid #ff5a45;border-radius:8px;padding:6px 12px;transform:rotate(9deg) scale(3);opacity:0;pointer-events:none;z-index:2;text-shadow:0 0 20px rgba(255,90,69,.55)}
+.lie.stamped::before{animation:lieSlam .5s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes lieSlam{to{transform:rotate(9deg) scale(1);opacity:.92}}
+.lie.stamped{animation:lieShake .4s .12s}
+@keyframes lieShake{20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+.lies .rv:nth-child(odd){transform:translateX(-60px) rotate(-2deg)}
+.lies .rv:nth-child(even){transform:translateX(60px) rotate(2deg)}
+.lies .rv.in{transform:none}
+@media (max-width:640px){.lie::before{font-size:19px;right:12px;top:12px;border-width:2px;padding:5px 9px}.lies .rv:nth-child(odd){transform:translateX(-36px) rotate(-1.5deg)}.lies .rv:nth-child(even){transform:translateX(36px) rotate(1.5deg)}.lies .rv.in{transform:none}}
+@media (prefers-reduced-motion:reduce){.lie::before{opacity:.92;transform:rotate(9deg)}.lie.stamped,.lie.stamped::before{animation:none}.lies .rv{transform:none!important}}
 </style>
 </head>
 <body>
@@ -1261,6 +1273,10 @@ form.addEventListener('submit',ev=>{
   if(first){fsStatus.textContent='Preencha os campos destacados.';first.focus();return}
   fsStatus.textContent='Rascunho: o envio ainda será conectado ao CRM da Laquila.';
 });
+// mentiras: o carimbo FALSO bate quando o cartão entra na tela
+const lies=[...document.querySelectorAll('.lie')];
+const lio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){lio.unobserve(e.target);setTimeout(()=>e.target.classList.add('stamped'),650+lies.indexOf(e.target)%2*220)}}),{threshold:.55});
+lies.forEach(l=>lio.observe(l));
 // pop-up: aparece uma vez, depois de 25 s na página
 (()=>{
   const pop=document.getElementById('pop');if(!pop)return;
