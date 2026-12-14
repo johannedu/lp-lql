@@ -95,6 +95,13 @@ footer{font-size:13px;color:var(--dim);text-align:center}
   .enter{display:none}
 }
 @media (prefers-reduced-motion:reduce){.step.is-on,.result.is-on{animation:none}.bar i{transition:none}}
+.trust{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.trust li{position:relative;display:grid;gap:6px;justify-items:center;text-align:center;padding:20px 14px 18px;border-radius:var(--r);border:1px solid rgba(233,180,76,.22);background:linear-gradient(180deg,rgba(233,180,76,.08),rgba(10,11,13,.4))}
+.trust li::before{content:"";position:absolute;left:50%;top:-1px;width:40px;height:3px;margin-left:-20px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--gold-2),var(--gold));box-shadow:0 0 16px rgba(233,180,76,.7)}
+.trust b{font:800 clamp(30px,7vw,42px)/1 var(--display);letter-spacing:-.03em;background:linear-gradient(180deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.trust span{font-size:14px;line-height:1.35;color:var(--muted);max-width:20ch}
+main{align-self:center}
+@media (max-width:640px){.trust{gap:10px}.trust li{padding:16px 8px 14px}.trust span{font-size:13px}}
 </style>
 </head>
 <body>
@@ -213,7 +220,7 @@ footer{font-size:13px;color:var(--dim);text-align:center}
       </div>
     </section>
 
-    <p class="trust" id="trust"><span><b>+1.500</b> escritórios atendidos</span><span><b>+1.000</b> contratos por mês na Laquila Advogados</span></p>
+    <ul class="trust" id="trust"><li><b>+1.500</b><span>escritórios de advocacia atendidos</span></li><li><b>+1.000</b><span>contratos por mês na Laquila Advogados</span></li></ul>
   </main>
 
   <footer>© 2026 Grupo Laquila · Seus dados são usados só para o contato sobre a reunião.</footer>
