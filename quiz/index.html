@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico do escritório | Grupo Laquila</title>
+<meta name="description" content="Responda 7 perguntas rápidas e descubra qual é o próximo passo de marketing e vendas para o seu escritório de advocacia.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b0d; --bg-2:#111317; --line:#262a31; --line-2:#343943;
+  --ink:#f4f1ea; --muted:#a3a7b0; --dim:#6f747e;
+  --gold:#e9b44c; --gold-2:#f6d488; --gold-ink:#1a1204;
+  --r:14px; --r-sm:10px;
+  --display:"Archivo",system-ui,sans-serif; --text:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--text);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(90% 55% at 50% -10%,rgba(233,180,76,.16),transparent 65%)}
+h1,h2,p{margin:0}
+button,input{font:inherit;color:inherit}
+.page{min-height:100%;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:28px 20px 20px;gap:28px}
+.logo img{height:44px;width:auto;display:block}
+main{width:min(100%,560px);display:grid;gap:26px;align-content:start}
+.intro{display:grid;gap:12px}
+.intro h1{font:800 clamp(28px,5.6vw,42px)/1.06 var(--display);letter-spacing:-.03em;font-stretch:96%}
+.intro h1 span{color:var(--gold)}
+.pill{justify-self:start;display:inline-flex;align-items:center;gap:8px;font:600 12px/1.2 var(--text);letter-spacing:.07em;text-transform:uppercase;color:var(--gold-2);padding:9px 14px;border-radius:99px;border:1px solid rgba(233,180,76,.4);background:rgba(233,180,76,.09)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(233,180,76,.2)}
+.intro p{color:var(--muted);font-size:17px}
+.card{background:linear-gradient(180deg,#191c22,#121418);border:1px solid var(--line-2);border-radius:20px;padding:28px;display:grid;gap:20px;box-shadow:0 30px 70px -40px rgba(0,0,0,.9)}
+.top{display:flex;align-items:center;gap:14px}
+.bar{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold-2),var(--gold));transition:width .35s ease}
+.count{font:500 13px/1 var(--text);color:var(--muted);white-space:nowrap}
+.count b{color:var(--gold-2);font-weight:700}
+.step{display:none;gap:16px}
+.step.is-on{display:grid;animation:in .3s ease both}
+@keyframes in{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.step h2{font:700 clamp(21px,3.6vw,25px)/1.2 var(--display);letter-spacing:-.02em}
+.step .hint{color:var(--muted);font-size:15px;margin-top:-8px}
+.field input{height:54px;width:100%;padding:0 16px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:#0d0f12;color:var(--ink);font:400 17px/1 var(--text);transition:border-color .2s,box-shadow .2s}
+.field input::placeholder{color:var(--dim)}
+.field input:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,180,76,.18)}
+.field input[aria-invalid="true"]{border-color:#e5634d}
+.err{min-height:1.2em;font-size:13.5px;color:#f08a78}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 26px;border:0;border-radius:99px;cursor:pointer;text-decoration:none;
+  font:600 16px/1 var(--text);color:var(--gold-ink);background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 14px 30px -14px rgba(233,180,76,.8);transition:transform .15s,filter .2s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:16px;height:16px}
+.enter{font-size:13.5px;color:var(--dim)}
+.opts{display:grid;gap:10px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.opt span{display:flex;align-items:center;gap:12px;min-height:54px;padding:12px 16px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:#0d0f12;font:500 16px/1.3 var(--text);transition:border-color .2s,background .2s,transform .15s}
+.opt span::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line-2);transition:border-color .2s,box-shadow .2s}
+.opt:hover span{border-color:rgba(233,180,76,.55)}
+.opt:active span{transform:scale(.99)}
+.opt input:focus-visible + span{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,180,76,.18)}
+.opt input:checked + span{border-color:var(--gold);background:rgba(233,180,76,.12);color:var(--gold-2)}
+.opt input:checked + span::before{border-color:var(--gold);box-shadow:inset 0 0 0 4px #0d0f12;background:var(--gold)}
+.back{justify-self:start;background:none;border:0;padding:4px 0;color:var(--muted);font:500 14px/1 var(--text);cursor:pointer}
+.back:hover{color:var(--ink)}
+.back[hidden]{display:none}
+.trust{display:flex;justify-content:center;gap:8px 18px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.trust b{color:var(--ink);font-weight:600}
+/* resultado */
+.result{display:none;gap:18px;text-align:left}
+.result.is-on{display:grid;animation:in .35s ease both}
+.tag{justify-self:start;font:700 11.5px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2);padding:8px 13px;border-radius:99px;border:1px solid rgba(233,180,76,.4);background:rgba(233,180,76,.09)}
+.result h2{font:800 clamp(24px,4.4vw,32px)/1.12 var(--display);letter-spacing:-.025em}
+.result h2 span{color:var(--gold)}
+.result p{color:var(--muted)}
+.result .lead{color:var(--ink);font-size:18px}
+.next{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.next li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;padding:14px 16px;border-radius:var(--r-sm);border:1px solid var(--line);background:rgba(10,11,13,.5);font-size:15.5px;color:var(--ink)}
+.next b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--display);background:var(--gold);color:var(--gold-ink)}
+.draft{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:14px}
+footer{font-size:13px;color:var(--dim);text-align:center}
+@media (max-width:640px){
+  .page{padding:20px 16px 16px;gap:20px}
+  .logo img{height:36px}
+  .card{padding:20px;gap:16px}
+  .intro p{font-size:15.5px}
+  .btn{width:100%}
+  .enter{display:none}
+}
+@media (prefers-reduced-motion:reduce){.step.is-on,.result.is-on{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="logo"><img src="../img/logo-grupo-laquila-horizontal.png" alt="Grupo Laquila" width="534" height="120"></header>
+
+  <main>
+    <div class="intro" id="intro">
+      <span class="pill">Diagnóstico em 7 perguntas · menos de 1 minuto</span>
+      <h1>Descubra se o seu escritório está pronto para o marketing e o comercial que fecham <span>mais de 1.000 contratos por mês.</span></h1>
+      <p>É o processo que roda todos os dias na Laquila Advogados e mantém esse número há mais de 30 meses consecutivos. Responda e veja o caminho indicado para o seu escritório.</p>
+    </div>
+
+    <section class="card" aria-live="polite">
+      <div class="top" id="top">
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+        <span class="count">Passo <b id="n">1</b> de 7</span>
+      </div>
+
+      <form id="quiz" novalidate>
+        <div class="step is-on" data-key="nome">
+          <h2><label for="q-nome">Qual o seu nome?</label></h2>
+          <div class="field"><input id="q-nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome completo"></div>
+          <p class="err" role="alert"></p>
+          <div class="row"><button class="btn" type="button" data-next>Continuar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><span class="enter">ou pressione Enter</span></div>
+        </div>
+
+        <div class="step" data-key="whatsapp">
+          <h2><label for="q-zap">Qual o seu WhatsApp?</label></h2>
+          <p class="hint">É por ele que o especialista fala com você para marcar a reunião.</p>
+          <div class="field"><input id="q-zap" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 99999-9999"></div>
+          <p class="err" role="alert"></p>
+          <div class="row"><button class="btn" type="button" data-next>Continuar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><span class="enter">ou pressione Enter</span></div>
+        </div>
+
+        <div class="step" data-key="email">
+          <h2><label for="q-email">Qual o seu melhor e-mail?</label></h2>
+          <div class="field"><input id="q-email" name="email" type="email" autocomplete="email" placeholder="Coloque seu melhor e-mail"></div>
+          <p class="err" role="alert"></p>
+          <div class="row"><button class="btn" type="button" data-next>Continuar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><span class="enter">ou pressione Enter</span></div>
+        </div>
+
+        <div class="step" data-key="cargo" role="radiogroup" aria-labelledby="h-cargo">
+          <h2 id="h-cargo">Qual é o seu papel hoje no escritório?</h2>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="cargo" value="Sócio"><span>Sócio ou dono do escritório</span></label>
+            <label class="opt"><input type="radio" name="cargo" value="Advogado"><span>Advogado associado</span></label>
+            <label class="opt"><input type="radio" name="cargo" value="Gestor"><span>Gestor ou responsável pelo comercial</span></label>
+            <label class="opt"><input type="radio" name="cargo" value="Outro"><span>Outro</span></label>
+          </div>
+          <p class="err" role="alert"></p>
+        </div>
+
+        <div class="step" data-key="area" role="radiogroup" aria-labelledby="h-area">
+          <h2 id="h-area">Qual a principal área de atuação?</h2>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="area" value="Previdenciário"><span>Previdenciário</span></label>
+            <label class="opt"><input type="radio" name="area" value="Trabalhista"><span>Trabalhista</span></label>
+            <label class="opt"><input type="radio" name="area" value="Cível e consumidor"><span>Cível e consumidor</span></label>
+            <label class="opt"><input type="radio" name="area" value="Família"><span>Família</span></label>
+            <label class="opt"><input type="radio" name="area" value="Tributário"><span>Tributário</span></label>
+            <label class="opt"><input type="radio" name="area" value="Outra área"><span>Outra área</span></label>
+          </div>
+          <p class="err" role="alert"></p>
+        </div>
+
+        <div class="step" data-key="gargalo" role="radiogroup" aria-labelledby="h-gargalo">
+          <h2 id="h-gargalo">O que mais trava o crescimento do escritório hoje?</h2>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="gargalo" value="pouco-lead"><span>Chega pouco cliente novo</span></label>
+            <label class="opt"><input type="radio" name="gargalo" value="nao-fecha"><span>O lead chega, mas o contrato não fecha</span></label>
+            <label class="opt"><input type="radio" name="gargalo" value="depende-de-mim"><span>Tudo depende de mim ou de uma pessoa só</span></label>
+            <label class="opt"><input type="radio" name="gargalo" value="sem-numeros"><span>Invisto em anúncio e não sei o retorno</span></label>
+          </div>
+          <p class="err" role="alert"></p>
+        </div>
+
+        <div class="step" data-key="faturamento" role="radiogroup" aria-labelledby="h-fat">
+          <h2 id="h-fat">Qual o faturamento médio mensal do escritório?</h2>
+          <p class="hint">Uma faixa aproximada já resolve. É ela que define o caminho indicado.</p>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="faturamento" value="ate-10" data-q="0"><span>Até R$ 10 mil</span></label>
+            <label class="opt"><input type="radio" name="faturamento" value="10-20" data-q="0"><span>De R$ 10 mil a R$ 20 mil</span></label>
+            <label class="opt"><input type="radio" name="faturamento" value="20-50" data-q="1"><span>De R$ 20 mil a R$ 50 mil</span></label>
+            <label class="opt"><input type="radio" name="faturamento" value="50-100" data-q="1"><span>De R$ 50 mil a R$ 100 mil</span></label>
+            <label class="opt"><input type="radio" name="faturamento" value="100-mais" data-q="1"><span>Acima de R$ 100 mil</span></label>
+          </div>
+          <p class="err" role="alert"></p>
+        </div>
+      </form>
+
+      <button class="back" type="button" id="back" hidden>&larr; Voltar</button>
+
+      <!-- Resultado: a partir de R$ 20 mil por mês -->
+      <div class="result" id="res-sim" tabindex="-1">
+        <span class="tag">Caminho indicado</span>
+        <h2><span id="res-nome"></span>, o seu escritório tem perfil para a <span>Estruturação de Marketing e Vendas</span>.</h2>
+        <p class="lead" id="res-gargalo"></p>
+        <p>Na estruturação, os especialistas da Laquila instalam no seu escritório o mesmo processo de marketing e comercial que roda na Laquila Advogados, junto com o seu time.</p>
+        <ol class="next">
+          <li><b>1</b><span>Um especialista chama você no WhatsApp para combinar o horário da reunião.</span></li>
+          <li><b>2</b><span>Na reunião, ele entende como o escritório atrai e fecha clientes hoje.</span></li>
+          <li><b>3</b><span>Você sai sabendo o que mudar primeiro e como a estruturação funcionaria no seu caso.</span></li>
+        </ol>
+        <a class="btn" id="res-link" href="agendar.html">Escolher o dia da reunião <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <p class="draft">Rascunho: o envio das respostas ainda será conectado ao CRM da Laquila.</p>
+      </div>
+
+      <!-- Resultado: abaixo de R$ 20 mil por mês. PRODUTO A DEFINIR pela Laquila. -->
+      <div class="result" id="res-nao" tabindex="-1">
+        <span class="tag">Respostas recebidas</span>
+        <h2><span id="res-nome2"></span>, a estruturação ainda não é o passo certo para o seu momento.</h2>
+        <p class="lead">Ela é indicada para escritórios que já faturam a partir de R$ 20 mil por mês.</p>
+        <p>Para o estágio em que o seu escritório está, o nosso time vai indicar um caminho mais adequado. Suas respostas ficaram registradas e alguém da Laquila fala com você pelo WhatsApp.</p>
+        <p class="draft">Rascunho: o produto para este perfil ainda será definido, e o envio das respostas ainda será conectado ao CRM da Laquila.</p>
+      </div>
+    </section>
+
+    <p class="trust" id="trust"><span><b>+1.500</b> escritórios atendidos</span><span><b>+1.000</b> contratos por mês na Laquila Advogados</span></p>
+  </main>
+
+  <footer>© 2026 Grupo Laquila · Seus dados são usados só para o contato sobre a reunião.</footer>
+</div>
+
+<script>
+(()=>{
+  // Configuração: para onde o lead qualificado vai e para onde as respostas são enviadas.
+  const CONFIG={
+    corteFaturamento:'R$ 20 mil',      // regra: abaixo disso vai para o outro produto
+paginaAgendar:'agendar.html',    // para onde vai quem se qualifica
+    envioUrl:'',                        // endpoint do CRM (vazio = não envia nada)
+  };
+  const form=document.getElementById('quiz'),steps=[...form.querySelectorAll('.step')];
+  const bar=document.getElementById('bar'),n=document.getElementById('n'),back=document.getElementById('back');
+  const answers={};let cur=0;
+
+  const mask=v=>{const d=v.replace(/\D/g,'').replace(/^55(?=\d{10,11}$)/,'').slice(0,11);
+    if(d.length<3)return d;if(d.length<7)return `(${d.slice(0,2)}) ${d.slice(2)}`;
+    return d.length<11?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`};
+  const zap=document.getElementById('q-zap');zap.addEventListener('input',()=>{zap.value=mask(zap.value)});
+
+  const checks={
+    nome:v=>v.trim().length>=3?'':'Digite o seu nome.',
+    whatsapp:v=>{const d=v.replace(/\D/g,'');return d.length===10||d.length===11?'':'Digite o WhatsApp com DDD.'},
+    email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':'Digite um e-mail válido.',
+  };
+  const show=(i,focus=true)=>{
+    cur=i;steps.forEach((s,k)=>s.classList.toggle('is-on',k===i));
+    n.textContent=i+1;bar.style.width=(i/steps.length*100)+'%';back.hidden=i===0;
+    if(focus){const f=steps[i].querySelector('input:checked,input');f&&f.focus({preventScroll:true})}
+  };
+  const fail=(step,msg)=>{step.querySelector('.err').textContent=msg;const inp=step.querySelector('.field input');inp&&inp.setAttribute('aria-invalid','true')};
+  const advance=()=>{
+    const step=steps[cur],key=step.dataset.key,inp=step.querySelector('.field input');
+    if(inp){const msg=checks[key](inp.value);if(msg){fail(step,msg);inp.focus();return}
+      inp.setAttribute('aria-invalid','false');answers[key]=inp.value.trim()}
+    else{const c=step.querySelector('input:checked');if(!c){fail(step,'Escolha uma opção para continuar.');return}answers[key]=c.value}
+    step.querySelector('.err').textContent='';
+    cur<steps.length-1?show(cur+1):finish();
+  };
+  form.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',advance));
+  form.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(e.target.matches('.field input'))advance()}});
+  form.addEventListener('submit',e=>e.preventDefault());
+  form.querySelectorAll('.opt input').forEach(r=>r.addEventListener('click',()=>setTimeout(advance,200)));
+  back.addEventListener('click',()=>show(cur-1));
+
+  const frases={
+    'pouco-lead':'Você disse que chega pouco cliente novo. Esse é o trabalho do marketing estruturado: oferta, campanha e criativo que trazem lead com perfil.',
+    'nao-fecha':'Você disse que o lead chega e o contrato não fecha. É no atendimento e no fechamento que a estruturação mais mexe: roteiro, script e time treinado.',
+    'depende-de-mim':'Você disse que tudo depende de você ou de uma pessoa só. A estruturação tira esse conhecimento da cabeça das pessoas e transforma em processo do escritório.',
+    'sem-numeros':'Você disse que investe em anúncio e não sabe o retorno. Na estruturação, custo por lead, custo por contrato e taxa de fechamento passam a ser acompanhados.',
+  };
+  const finish=()=>{
+    const ok=form.querySelector('input[name=faturamento]:checked').dataset.q==='1';
+    answers.qualificado=ok;
+    try{sessionStorage.setItem('lql-quiz',JSON.stringify(answers))}catch(e){}
+    // qualificado: vai direto para a página de agendamento
+    if(ok&&CONFIG.paginaAgendar&&location.protocol!=='data:'){
+      if(CONFIG.envioUrl){fetch(CONFIG.envioUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(answers),keepalive:true}).catch(()=>{})}
+      location.assign(CONFIG.paginaAgendar);return}
+    const primeiro=answers.nome.split(/\s+/)[0];
+    bar.style.width='100%';form.hidden=true;back.hidden=true;
+    document.getElementById('top').hidden=true;document.getElementById('intro').hidden=true;document.getElementById('trust').hidden=true;
+    const box=document.getElementById(ok?'res-sim':'res-nao');
+    document.getElementById(ok?'res-nome':'res-nome2').textContent=primeiro;
+    if(ok)document.getElementById('res-gargalo').textContent=frases[answers.gargalo]||'';
+    box.classList.add('is-on');box.focus({preventScroll:true});window.scrollTo({top:0});
+    // Envio ao CRM: só acontece quando CONFIG.envioUrl estiver preenchido.
+    if(CONFIG.envioUrl){fetch(CONFIG.envioUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(answers)}).catch(()=>{})}
+  };
+  show(0,false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agende sua reunião | Grupo Laquila</title>
+<meta name="description" content="Escolha o melhor dia para a sua reunião com um especialista da Laquila.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0b0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b0d; --bg-2:#111317; --line:#262a31; --line-2:#343943;
+  --ink:#f4f1ea; --muted:#a3a7b0; --dim:#6f747e;
+  --gold:#e9b44c; --gold-2:#f6d488; --gold-ink:#1a1204;
+  --r:14px; --r-sm:10px;
+  --display:"Archivo",system-ui,sans-serif; --text:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--text);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(90% 520px at 50% -80px,rgba(233,180,76,.16),transparent 65%);background-repeat:no-repeat}
+h1,h2,h3,p,figure{margin:0}
+ul,ol{list-style:none;margin:0;padding:0}
+button,input{font:inherit;color:inherit}
+img,video{display:block;max-width:100%}
+.wrap{width:min(100% - 40px,1100px);margin-inline:auto}
+header{padding:26px 0 0;display:flex;justify-content:center}
+.logo img{height:44px;width:auto}
+
+/* topo: confirmação + formulário */
+.top{padding:30px 0 64px}
+.top__in{width:min(100%,600px);margin-inline:auto;display:grid;gap:24px}
+.tag{justify-self:start;display:inline-flex;align-items:center;gap:8px;font:600 12px/1.2 var(--text);letter-spacing:.07em;text-transform:uppercase;color:var(--gold-2);padding:9px 14px;border-radius:99px;border:1px solid rgba(233,180,76,.4);background:rgba(233,180,76,.09)}
+.tag svg{width:14px;height:14px}
+h1{font:800 clamp(26px,5vw,38px)/1.08 var(--display);letter-spacing:-.03em;font-stretch:96%}
+h1 span{color:var(--gold)}
+.sub{color:var(--muted)}
+.intro{display:grid;gap:14px}
+.card{background:linear-gradient(180deg,#191c22,#121418);border:1px solid var(--line-2);border-radius:20px;padding:28px;display:grid;gap:22px;box-shadow:0 30px 70px -40px rgba(0,0,0,.9)}
+.group{display:grid;gap:12px;border:0;padding:0;margin:0;min-width:0}
+.group legend{padding:0;margin-bottom:12px;font:700 19px/1.2 var(--display);letter-spacing:-.015em}
+.group legend small{display:block;font:400 14.5px/1.4 var(--text);letter-spacing:0;color:var(--muted);margin-top:5px}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.periods{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pick{position:relative;cursor:pointer}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pick span{display:grid;place-items:center;gap:3px;min-height:64px;padding:10px 6px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:#0d0f12;text-align:center;font:600 15.5px/1.15 var(--text);transition:border-color .2s,background .2s,transform .15s}
+.pick span small{display:block;font:500 12px/1 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pick:hover span{border-color:rgba(233,180,76,.55)}
+.pick:active span{transform:scale(.98)}
+.pick input:focus-visible + span{border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,180,76,.18)}
+.pick input:checked + span{border-color:var(--gold);background:rgba(233,180,76,.12);color:var(--gold-2)}
+.pick input:checked + span small{color:var(--gold-2)}
+.periods .pick span{min-height:54px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 26px;border:0;border-radius:99px;cursor:pointer;text-decoration:none;width:100%;
+  font:600 16.5px/1 var(--text);color:var(--gold-ink);background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 14px 30px -14px rgba(233,180,76,.8);transition:transform .15s,filter .2s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:16px;height:16px}
+.err{min-height:1.2em;font-size:13.5px;color:#f08a78;text-align:center;margin-top:-10px}
+.note{font-size:13.5px;color:var(--dim);text-align:center;margin-top:-8px}
+.done{display:grid;gap:16px;text-align:center;justify-items:center;padding:10px 0}
+.done__ic{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold-2),var(--gold));color:var(--gold-ink)}
+.done__ic svg{width:28px;height:28px}
+.done h2{font:800 clamp(22px,4vw,28px)/1.15 var(--display);letter-spacing:-.02em}
+.done p{color:var(--muted)}
+.done .draft{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:14px;width:100%}
+
+/* carrossel */
+.who{padding:0 0 72px;overflow-x:clip}
+html,body{overflow-x:clip}
+.who__head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.who__head h2,.about h2,.how h2{font:800 clamp(24px,3.6vw,36px)/1.1 var(--display);letter-spacing:-.03em;max-width:24ch}
+.eyebrow{display:block;font:600 12.5px/1 var(--text);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.nav{display:flex;gap:10px;flex:none}
+.nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:border-color .2s,opacity .2s}
+.nav button:hover{border-color:rgba(233,180,76,.6)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav svg{width:18px;height:18px}
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:6px;
+  margin-inline:calc((100vw - min(100vw - 40px,1100px)) / -2);padding-inline:calc((100vw - min(100vw - 40px,1100px)) / 2);scroll-padding-inline:calc((100vw - min(100vw - 40px,1100px)) / 2)}
+.car::-webkit-scrollbar{display:none}
+.slide{flex:0 0 clamp(250px,24vw,290px);scroll-snap-align:start;display:grid;gap:12px;align-content:start}
+.frame{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:1px solid var(--line-2);background:#0d0f12}
+.frame img,.frame video{width:100%;height:100%;object-fit:cover}
+.frame--info::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,9,13,.25),rgba(7,9,13,.5) 40%,rgba(7,9,13,.95))}
+.frame__txt{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:22px 20px;display:grid;gap:8px}
+.frame__txt small{font:600 11.5px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--gold-2)}
+.frame__txt b{font:800 clamp(34px,3.6vw,44px)/.95 var(--display);letter-spacing:-.04em;background:linear-gradient(180deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.frame__txt h3{font:700 19px/1.2 var(--display);letter-spacing:-.015em}
+.frame__txt p{font-size:14.5px;line-height:1.4;color:#d5d8df}
+.dep{cursor:pointer}
+.dep__play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--gold-ink);box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;transition:opacity .2s,transform .2s}
+.dep__play svg{width:22px;height:22px;margin-left:3px}
+.dep:hover .dep__play{transform:scale(1.08)}
+.dep.is-playing .dep__play{opacity:0}
+.cap{font-size:14.5px;line-height:1.4;color:var(--muted)}
+.cap b{display:block;font:700 16px/1.25 var(--display);letter-spacing:-.01em;color:var(--gold-2);margin-bottom:3px}
+html{scroll-behavior:smooth}
+.about{padding:72px 0;border-top:1px solid var(--line)}
+.about__in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.about__txt{display:grid;gap:18px}
+.about__txt p{color:var(--muted)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:8px;border-top:1px solid var(--line)}
+.nums li{padding:20px 16px 0 0;display:grid;gap:6px;align-content:start}
+.nums li + li{padding-left:16px;border-left:1px solid var(--line)}
+.nums b{font:800 clamp(28px,3.2vw,40px)/1 var(--display);letter-spacing:-.03em;background:linear-gradient(180deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nums span{font-size:14px;line-height:1.35;color:var(--muted)}
+.about__imgs{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.ph{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line-2);background:#0d0f12;aspect-ratio:4/3}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph--tall{grid-row:1/3;aspect-ratio:auto}
+.ph--tall img{object-position:center 12%}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));font-size:13.5px;color:var(--gold-2)}
+.ph span b{display:block;font:700 18px/1.2 var(--display);color:var(--ink)}
+.how{padding:72px 0;border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.steps li{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:var(--bg-2);display:grid;gap:10px;align-content:start}
+.steps b{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--display);background:var(--gold);color:var(--gold-ink);margin-bottom:4px}
+.steps h3{font:700 18.5px/1.2 var(--display);letter-spacing:-.015em}
+.steps p{font-size:15px;color:var(--muted)}
+.how__cta{margin-top:34px;display:flex;justify-content:center}
+.how__cta .btn{width:auto}
+@media (max-width:900px){.about__in{grid-template-columns:1fr;gap:32px}.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.about,.how{padding:48px 0}.nums b{font-size:26px}.nums span{font-size:12.5px}.nums li{padding-right:8px}.nums li + li{padding-left:10px}.steps{grid-template-columns:1fr;gap:10px;margin-top:22px}.steps li{grid-template-columns:38px 1fr;column-gap:14px;row-gap:4px;padding:16px}.steps b{grid-row:1/3;margin:0}.steps p{grid-column:2;font-size:14.5px}.how__cta .btn{width:100%}}
+/* enfeites do Quem somos */
+.about{position:relative;overflow:hidden;isolation:isolate;border-top:1px solid rgba(233,180,76,.28);background:radial-gradient(60% 70% at 88% 40%,rgba(233,180,76,.13),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(233,180,76,.07),transparent 70%)}
+.about::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+.about::after{content:"";position:absolute;top:0;left:-30%;width:30%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-2),transparent);animation:sweep 6s linear infinite}
+@keyframes sweep{to{left:130%}}
+.about h2{position:relative;padding-bottom:18px}
+.about h2::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold-2),var(--gold));box-shadow:0 0 18px rgba(233,180,76,.6)}
+.nums{border-top:0;gap:12px;margin-top:14px}
+.nums li,.nums li + li{position:relative;padding:20px 16px 18px;border:1px solid rgba(233,180,76,.22);border-radius:var(--r);background:linear-gradient(180deg,rgba(233,180,76,.08),rgba(10,11,13,.4));gap:8px;transition:border-color .25s,transform .25s}
+.nums li:hover{border-color:rgba(233,180,76,.55);transform:translateY(-3px)}
+.nums li::before{content:"";position:absolute;left:16px;top:-1px;width:36px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--gold-2),var(--gold));box-shadow:0 0 16px rgba(233,180,76,.7)}
+.nums i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:var(--gold-2);border:1px solid rgba(233,180,76,.3);background:rgba(233,180,76,.08)}
+.nums i svg{width:19px;height:19px}
+.about__imgs{position:relative}
+.about__imgs::before{content:"";position:absolute;inset:18px -14px -14px 18px;border-radius:20px;border:1px solid rgba(233,180,76,.45);background:linear-gradient(140deg,rgba(233,180,76,.16),transparent 60%);z-index:-1}
+.ph{box-shadow:0 26px 50px -30px rgba(0,0,0,.9);transition:transform .3s,border-color .3s}
+.ph:hover{transform:translateY(-3px);border-color:rgba(233,180,76,.55)}
+.ph img{transition:transform .5s}
+.ph:hover img{transform:scale(1.03)}
+.ph--tall{border-color:rgba(233,180,76,.5)}
+.ph__chip{position:absolute;top:12px;left:12px;z-index:1;font:700 11.5px/1 var(--text);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink);padding:8px 12px;border-radius:99px;background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 8px 20px -8px rgba(233,180,76,.9)}
+@media (max-width:640px){.nums{gap:8px}.nums li,.nums li + li{padding:14px 10px 12px}.nums i{width:32px;height:32px;border-radius:9px}.nums i svg{width:16px;height:16px}.nums li::before{left:10px;width:26px}.about__imgs::before{inset:12px -8px -8px 12px}}
+@media (prefers-reduced-motion:reduce){.about::after{animation:none}.ph,.ph img,.nums li{transition:none}}
+/* trilha: a linha dourada se desenha conforme a rolagem */
+.trail{--p:0;position:relative;margin:44px auto 0;max-width:980px;display:grid;gap:0}
+.trail__line{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--line);border-radius:2px;overflow:hidden}
+.trail__line i{display:block;width:100%;height:calc(var(--p)*100%);background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 0 18px rgba(233,180,76,.8);transition:height .15s linear}
+.tstep{position:relative;display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;min-height:190px}
+.tstep__dot{grid-column:2;grid-row:1;justify-self:center;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--line-2);transition:border-color .35s,background .35s,box-shadow .35s,transform .35s}
+.tstep__n{grid-row:1;grid-column:1;justify-self:end;padding-right:8px;font:800 clamp(90px,13vw,170px)/.8 var(--display);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(233,180,76,.28);transition:color .5s,-webkit-text-stroke-color .5s,transform .6s cubic-bezier(.2,.8,.2,1);transform:translateX(-18px);user-select:none}
+.tstep__txt{grid-row:1;grid-column:3;display:grid;gap:8px;padding:22px 0;max-width:38ch;opacity:.38;transform:translateX(18px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.tstep:nth-of-type(odd) .tstep__n{grid-column:3;justify-self:start;padding:0 0 0 8px;transform:translateX(18px)}
+.tstep:nth-of-type(odd) .tstep__txt{grid-column:1;justify-self:end;text-align:right;justify-items:end;transform:translateX(-18px)}
+.tstep__txt h3{font:700 clamp(21px,2.3vw,27px)/1.15 var(--display);letter-spacing:-.02em}
+.tstep__txt p{font-size:16px;color:var(--muted)}
+.tstep__txt em{font:700 11.5px/1 var(--text);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-ink);padding:7px 11px;border-radius:99px;background:linear-gradient(180deg,var(--gold-2),var(--gold));justify-self:start}
+.tstep:nth-of-type(odd) .tstep__txt em{justify-self:end}
+.tstep.is-on .tstep__dot{border-color:var(--gold);background:var(--gold);box-shadow:0 0 0 6px rgba(233,180,76,.18),0 0 22px rgba(233,180,76,.9);transform:scale(1.15)}
+.tstep.is-on .tstep__n{color:var(--gold);-webkit-text-stroke-color:var(--gold);transform:none;background:linear-gradient(180deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0}
+.tstep.is-on .tstep__txt{opacity:1;transform:none}
+@media (max-width:760px){
+  .trail{margin-top:28px}
+  .trail__line{left:15px}
+  .tstep,.tstep:nth-of-type(odd){grid-template-columns:32px 1fr;min-height:0;padding:14px 0;align-items:start}
+  .tstep__dot{grid-column:1;margin-top:10px}
+  .tstep__n,.tstep:nth-of-type(odd) .tstep__n{grid-column:2;grid-row:1;justify-self:end;align-self:start;font-size:92px;padding:0;transform:translateX(12px);opacity:.9;z-index:0}
+  .tstep__txt,.tstep:nth-of-type(odd) .tstep__txt{grid-column:2;grid-row:1;text-align:left;justify-items:start;justify-self:start;padding:4px 0 10px 10px;transform:translateX(12px);position:relative;z-index:1;max-width:none;padding-right:70px}
+  .tstep:nth-of-type(odd) .tstep__txt em{justify-self:start}
+  .tstep.is-on .tstep__n{opacity:.22}
+  .tstep__txt p{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){.trail__line i,.tstep__n,.tstep__txt,.tstep__dot{transition:none}}
+@media (max-width:760px){
+  .tstep__n,.tstep:nth-of-type(odd) .tstep__n,.tstep.is-on .tstep__n{font-size:58px;line-height:.9;letter-spacing:-.04em;transform:none;padding:0;margin-top:2px}
+  .tstep.is-on .tstep__n{opacity:1}
+  .tstep__txt,.tstep:nth-of-type(odd) .tstep__txt{padding-right:86px;transform:translateX(10px)}
+  .tstep.is-on .tstep__txt{transform:none}
+}
+footer{padding:22px 0 30px;border-top:1px solid var(--line);font-size:13px;color:var(--dim);text-align:center}
+@media (max-width:640px){
+  .wrap{width:min(100% - 32px,1100px)}
+  header{padding-top:20px}
+  .logo img{height:36px}
+  .top{padding:22px 0 44px}
+  .card{padding:20px;gap:18px}
+  .days{grid-template-columns:repeat(5,1fr);gap:6px}
+  .pick span{min-height:58px;font-size:14.5px;padding:8px 2px}
+  .pick span small{font-size:10.5px}
+  .who__head{margin-bottom:18px}
+  .nav{display:none}
+  .car{gap:12px;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+  .slide{flex-basis:68%}
+  .who{padding-bottom:48px}
+}
+</style>
+</head>
+<body>
+<header class="wrap"><span class="logo"><img src="../img/logo-grupo-laquila-horizontal.png" alt="Grupo Laquila" width="534" height="120"></span></header>
+
+<main>
+  <section class="top" id="agenda-topo">
+    <div class="wrap">
+      <div class="top__in">
+        <div class="intro" id="intro">
+          <span class="tag"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 5"/></svg>Perfil aprovado</span>
+          <h1><span id="nome">Seu escritório</span> tem perfil para a estruturação. Escolha o melhor dia para conversarmos sobre como <span>elevar o nível do seu escritório.</span></h1>
+          <p class="sub">É uma conversa individual e sem compromisso com quem está dentro da mesma operação que faz a Laquila Advogados fechar mais de 1.000 contratos por mês.</p>
+        </div>
+
+        <div class="card">
+          <form id="agenda" novalidate>
+            <div style="display:grid;gap:22px">
+              <fieldset class="group">
+                <legend>Qual dia fica melhor?</legend>
+                <div class="days" id="days"></div>
+              </fieldset>
+              <fieldset class="group">
+                <legend>Em qual período?<small>O especialista confirma o horário exato com você pelo WhatsApp.</small></legend>
+                <div class="periods">
+                  <label class="pick"><input type="radio" name="periodo" value="manhã"><span>Manhã</span></label>
+                  <label class="pick"><input type="radio" name="periodo" value="tarde"><span>Tarde</span></label>
+                </div>
+              </fieldset>
+              <button class="btn" type="submit">Confirmar minha reunião <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+              <p class="err" role="alert" id="err"></p>
+              <p class="note" id="zap-note">A confirmação chega no WhatsApp que você informou.</p>
+            </div>
+          </form>
+
+          <div class="done" id="done" hidden tabindex="-1">
+            <span class="done__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <h2 id="done-t">Pedido de reunião recebido.</h2>
+            <p id="done-p"></p>
+            <p class="draft">Rascunho: o envio do pedido ainda será conectado à agenda e ao CRM da Laquila.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="who">
+    <div class="wrap">
+      <div class="who__head">
+        <div>
+          <span class="eyebrow">Quem já está com a gente</span>
+          <h2>Sócios de escritórios que trabalham com a Laquila contam o que mudou.</h2>
+        </div>
+        <div class="nav" aria-label="Navegar pelos depoimentos">
+          <button type="button" id="prev" aria-label="Anterior"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
+          <button type="button" id="next" aria-label="Próximo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="car" id="car">
+      <figure class="slide">
+        <div class="frame dep"><video src="../depoimentos/dep-04.mp4" poster="../depoimentos/dep-04.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: De 80 para mais de 500 contratos por mês"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
+        <figcaption class="cap"><b>De 80 para mais de 500 contratos por mês</b>“Hoje o meu escritório já tem passado mais de quinhentos contratos por mês.”</figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="frame dep"><video src="../depoimentos/destaque.mp4" poster="../depoimentos/destaque.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: 29 contratos nos primeiros 12 dias"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
+        <figcaption class="cap"><b>29 contratos nos primeiros 12 dias</b>Vinha de duas agências e entrou com o pé atrás.</figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="frame dep"><video src="../depoimentos/dep-11.mp4" poster="../depoimentos/dep-11.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Média de 100 contratos por mês"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
+        <figcaption class="cap"><b>Média de 100 contratos por mês</b>“Eu sei quantos contratos vou fechar.”</figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="frame dep"><video src="../depoimentos/dep-01.mp4" poster="../depoimentos/dep-01.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: 90 contratos no primeiro mês"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
+        <figcaption class="cap"><b>90 contratos no primeiro mês</b>“Uma coisa que eu nunca tinha visto na minha advocacia tradicional.”</figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="frame dep"><video src="../depoimentos/dep-05.mp4" poster="../depoimentos/dep-05.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: De 50 para 200 contratos"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
+        <figcaption class="cap"><b>De 50 para 200 contratos</b>“Ali eu comecei a ter a certeza de que esse projeto ia mudar a minha vida e de muita gente.”</figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="frame dep"><video src="../depoimentos/dep-03.mp4" poster="../depoimentos/dep-03.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Mais que o dobro de contratos"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
+        <figcaption class="cap"><b>Mais que o dobro de contratos</b>“O investimento com certeza valeu a pena.”</figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="frame dep"><video src="../depoimentos/dep-12.mp4" poster="../depoimentos/dep-12.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Resultado em cinco meses"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
+        <figcaption class="cap"><b>Resultado em cinco meses</b>“Eu era 100% refém… e hoje não. Hoje eu consegui setorizar isso.”</figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="frame dep"><video src="../depoimentos/dep-06.mp4" poster="../depoimentos/dep-06.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Mais tempo para a parte estratégica"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
+        <figcaption class="cap"><b>Mais tempo para a parte estratégica</b>“Com a organização do comercial a gente conseguiu ter mais tempo.”</figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="frame dep"><video src="../depoimentos/dep-09.mp4" poster="../depoimentos/dep-09.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Nunca mais fechou menos de 100 contratos"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
+        <figcaption class="cap"><b>Nunca mais fechou menos de 100 contratos</b>“Naquela época a minha meta era fechar cinco contratos por mês.”</figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="frame dep"><video src="../depoimentos/dep-02.mp4" poster="../depoimentos/dep-02.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Mais de 30x de retorno sobre o investido"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
+        <figcaption class="cap"><b>Mais de 30x de retorno sobre o investido</b>“Muita gente investe no tráfego pago e coloca muito dinheiro, muita energia… não sabe nem o que tá voltando.”</figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="frame dep"><video src="../depoimentos/dep-10.mp4" poster="../depoimentos/dep-10.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Retorno financeiro no primeiro mês"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
+        <figcaption class="cap"><b>Retorno financeiro no primeiro mês</b>“O receio principal é sempre você tá investindo em algo errado… e foi sensacional.”</figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="frame dep"><video src="../depoimentos/dep-08.mp4" poster="../depoimentos/dep-08.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Trabalhista: leads em volume e com qualidade"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
+        <figcaption class="cap"><b>Trabalhista: leads em volume e com qualidade</b>“Essa dificuldade foi sanada pelo Grupo Laquila.”</figcaption>
+      </figure>
+      <figure class="slide">
+        <div class="frame dep"><video src="../depoimentos/dep-07.mp4" poster="../depoimentos/dep-07.jpg" preload="none" playsinline aria-label="Depoimento em vídeo: Começou sozinho, numa sala pequena em Londrina"></video><span class="dep__play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span></div>
+        <figcaption class="cap"><b>Começou sozinho, numa sala pequena em Londrina</b>“Como crescer algo sozinho?”</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap about__in">
+      <div class="about__txt">
+        <span class="eyebrow">Quem somos</span>
+        <h2>Um grupo que resolveu isso primeiro no próprio escritório.</h2>
+        <p>A Laquila Advogados existe desde 2022 e fecha mais de 1.000 contratos por mês há mais de 30 meses consecutivos. O marketing e o comercial que fazem isso acontecer foram montados lá dentro, com a nossa verba e os nossos clientes.</p>
+        <p>Hoje os mesmos especialistas levam esse processo para outros escritórios de advocacia. Já são mais de 1.500 atendidos pelo Grupo Laquila.</p>
+        <ul class="nums">
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 15l2 2 4-4"/></svg></i><b>+1.000</b><span>contratos por mês na Laquila Advogados</span></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><b>+30</b><span>meses consecutivos nesse patamar</span></li>
+          <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6l8-3 8 3v15M9 21v-5h6v5M9 9h.01M15 9h.01M9 12h.01M15 12h.01"/></svg></i><b>+1.500</b><span>escritórios atendidos pelo grupo</span></li>
+        </ul>
+      </div>
+      <div class="about__imgs">
+        <div class="ph ph--tall"><img src="../img/eduardo-ceo.jpg" alt="Eduardo, CEO do Grupo Laquila" loading="lazy"><span><b>Eduardo</b>CEO do Grupo Laquila</span></div>
+        <div class="ph"><img src="../img/grupo-laquila-fachada.jpg" alt="Fachada do prédio do Grupo Laquila" loading="lazy"></div>
+        <div class="ph"><em class="ph__chip">Desde 2022</em><img src="../img/laquila-advogados-escritorio.jpg" alt="Sala de operação da Laquila Advogados" loading="lazy"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Da reunião até o processo rodando no seu escritório.</h2>
+      <ol class="trail" id="trail">
+        <li class="trail__line" aria-hidden="true"><i></i></li>
+        <li class="tstep"><span class="tstep__n" aria-hidden="true">01</span><span class="tstep__dot" aria-hidden="true"></span><div class="tstep__txt"><em>Você está aqui</em><h3>Reunião com o especialista</h3><p>Ele entende como o escritório atrai e fecha clientes hoje e mostra o que mudar primeiro.</p></div></li>
+        <li class="tstep"><span class="tstep__n" aria-hidden="true">02</span><span class="tstep__dot" aria-hidden="true"></span><div class="tstep__txt"><h3>Diagnóstico do escritório</h3><p>Campanhas, atendimento e fechamento são analisados para achar onde o contrato está escapando.</p></div></li>
+        <li class="tstep"><span class="tstep__n" aria-hidden="true">03</span><span class="tstep__dot" aria-hidden="true"></span><div class="tstep__txt"><h3>Instalação com o seu time</h3><p>Roteiros, scripts e rotinas de marketing e comercial são montados e treinados junto com quem atende e fecha.</p></div></li>
+        <li class="tstep"><span class="tstep__n" aria-hidden="true">04</span><span class="tstep__dot" aria-hidden="true"></span><div class="tstep__txt"><h3>Acompanhamento nos encontros</h3><p>A cada encontro o especialista confere o que foi feito e o que os números mostraram.</p></div></li>
+      </ol>
+      <div class="how__cta"><a class="btn" href="#agenda-topo">Escolher o dia da reunião <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Grupo Laquila · Seus dados são usados só para o contato sobre a reunião.</div></footer>
+
+<script>
+(()=>{
+  const CONFIG={envioUrl:''}; // endpoint da agenda/CRM (vazio = não envia nada)
+  // dados que o quiz deixou nesta visita
+  let lead={};try{lead=JSON.parse(sessionStorage.getItem('lql-quiz')||'{}')}catch(e){}
+  const primeiro=(lead.nome||'').trim().split(/\s+/)[0];
+  if(primeiro)document.getElementById('nome').textContent=primeiro+', o seu escritório';
+  if(lead.whatsapp)document.getElementById('zap-note').textContent='A confirmação chega no WhatsApp '+lead.whatsapp+'.';
+
+  // próximos 5 dias úteis
+  const dias=document.getElementById('days'),sem=['dom','seg','ter','qua','qui','sex','sáb'],d=new Date();
+  const longo=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  for(let n=0;n<5;){d.setDate(d.getDate()+1);const w=d.getDay();if(w===0||w===6)continue;n++;
+    const dd=String(d.getDate()).padStart(2,'0'),mm=String(d.getMonth()+1).padStart(2,'0');
+    const l=document.createElement('label');l.className='pick';
+    l.innerHTML=`<input type="radio" name="dia" value="${d.getFullYear()}-${mm}-${dd}" data-label="${longo.format(d)}"><span><small>${sem[w]}</small>${dd}/${mm}</span>`;
+    dias.appendChild(l)}
+
+  const form=document.getElementById('agenda'),err=document.getElementById('err');
+  form.addEventListener('change',()=>{err.textContent=''});
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const dia=form.querySelector('input[name=dia]:checked'),per=form.querySelector('input[name=periodo]:checked');
+    if(!dia||!per){err.textContent=!dia?'Escolha um dia.':'Escolha um período.';return}
+    const pedido={...lead,dia:dia.value,periodo:per.value};
+    form.hidden=true;document.getElementById('intro').hidden=true;
+    const done=document.getElementById('done');done.hidden=false;
+    document.getElementById('done-t').textContent=(primeiro?primeiro+', pedido':'Pedido')+' de reunião recebido.';
+    document.getElementById('done-p').textContent='Preferência: '+dia.dataset.label+', '+(per.value==='tarde'?'à tarde':'de manhã')+'. Um especialista da Laquila confirma o horário exato pelo WhatsApp'+(lead.whatsapp?' '+lead.whatsapp:'')+'.';
+    done.focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'});
+    if(CONFIG.envioUrl){fetch(CONFIG.envioUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pedido)}).catch(()=>{})}
+  });
+
+  // carrossel
+  const car=document.getElementById('car'),prev=document.getElementById('prev'),next=document.getElementById('next');
+  const passo=()=>{const s=car.querySelector('.slide');return s.getBoundingClientRect().width+16};
+  const sync=()=>{prev.disabled=car.scrollLeft<8;next.disabled=car.scrollLeft>car.scrollWidth-car.clientWidth-8};
+  prev.addEventListener('click',()=>car.scrollBy({left:-passo()*2}));
+  next.addEventListener('click',()=>car.scrollBy({left:passo()*2}));
+  car.addEventListener('scroll',sync,{passive:true});sync();
+
+  // vídeos: toca um por vez
+  document.querySelectorAll('.dep').forEach(dep=>{
+    const v=dep.querySelector('video');
+    dep.addEventListener('click',()=>{if(!v.controls){v.controls=true;v.play().catch(()=>{})}});
+    v.addEventListener('play',()=>{dep.classList.add('is-playing');document.querySelectorAll('.dep video').forEach(o=>{if(o!==v)o.pause()})});
+    v.addEventListener('pause',()=>dep.classList.remove('is-playing'));
+  });
+
+  // trilha do "Como funciona": progresso conforme a rolagem
+  const trail=document.getElementById('trail');
+  if(trail){
+    const ts=[...trail.querySelectorAll('.tstep')];let tick=false;
+    const run=()=>{tick=false;const r=trail.getBoundingClientRect(),mark=innerHeight*.62;
+      trail.style.setProperty('--p',Math.max(0,Math.min(1,(mark-r.top)/r.height)).toFixed(3));
+      ts.forEach(t=>{const d=t.querySelector('.tstep__dot').getBoundingClientRect();t.classList.toggle('is-on',d.top+d.height/2<mark)})};
+    addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});
+    addEventListener('resize',run);run();
+  }
+})();
+</script>
+</body>
+</html>
