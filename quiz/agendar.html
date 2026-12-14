@@ -56,6 +56,20 @@ h1 span{color:var(--gold)}
 .pick input:checked + span{border-color:var(--gold);background:rgba(233,180,76,.12);color:var(--gold-2)}
 .pick input:checked + span small{color:var(--gold-2)}
 .periods .pick span{min-height:54px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slots .pick span{min-height:50px;font-size:16px;font-variant-numeric:tabular-nums}
+.pick.is-off{cursor:not-allowed}
+.pick.is-off input{cursor:not-allowed}
+.pick.is-off span{opacity:.32;border-style:dashed;text-decoration:line-through;text-decoration-color:rgba(255,255,255,.45)}
+.pick.is-off:hover span{border-color:var(--line-2)}
+#slots-box{animation:slotsIn .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slotsIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.legend{display:flex;gap:18px;font-size:12.5px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.lg{width:12px;height:12px;border-radius:4px;border:1px solid var(--line-2);background:#0d0f12}
+.lg--off{opacity:.4;border-style:dashed}
+@media (max-width:640px){.slots{grid-template-columns:repeat(3,1fr);gap:6px}}
+@media (prefers-reduced-motion:reduce){#slots-box{animation:none}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 26px;border:0;border-radius:99px;cursor:pointer;text-decoration:none;width:100%;
   font:600 16.5px/1 var(--text);color:var(--gold-ink);background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:0 14px 30px -14px rgba(233,180,76,.8);transition:transform .15s,filter .2s}
 .btn:hover{filter:brightness(1.06)}
@@ -223,12 +237,10 @@ footer{padding:22px 0 30px;border-top:1px solid var(--line);font-size:13px;color
                 <legend>Qual dia fica melhor?</legend>
                 <div class="days" id="days"></div>
               </fieldset>
-              <fieldset class="group">
-                <legend>Em qual período?<small>O especialista confirma o horário exato com você pelo WhatsApp.</small></legend>
-                <div class="periods">
-                  <label class="pick"><input type="radio" name="periodo" value="manhã"><span>Manhã</span></label>
-                  <label class="pick"><input type="radio" name="periodo" value="tarde"><span>Tarde</span></label>
-                </div>
+              <fieldset class="group" id="slots-box" hidden>
+                <legend>Qual horário?<small id="slots-sub">Horário de Brasília.</small></legend>
+                <div class="slots" id="slots"></div>
+                <p class="legend"><span><i class="lg lg--on"></i>Disponível</span><span><i class="lg lg--off"></i>Indisponível</span></p>
               </fieldset>
               <button class="btn" type="submit">Confirmar minha reunião <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
               <p class="err" role="alert" id="err"></p>
@@ -357,7 +369,12 @@ footer{padding:22px 0 30px;border-top:1px solid var(--line);font-size:13px;color
 
 <script>
 (()=>{
-  const CONFIG={envioUrl:''}; // endpoint da agenda/CRM (vazio = não envia nada)
+  const CONFIG={
+    envioUrl:'',                 // endpoint da agenda/CRM (vazio = não envia nada)
+    horarios:['09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00'], // horários oferecidos em cada dia
+    ocupados:{},                 // horários já tomados, por dia. Ex.: {'2026-12-15':['10:00','14:00']}
+    disponibilidadeUrl:'',       // opcional: endereço que devolve o mesmo formato de "ocupados"
+  };
   // dados que o quiz deixou nesta visita
   let lead={};try{lead=JSON.parse(sessionStorage.getItem('lql-quiz')||'{}')}catch(e){}
   const primeiro=(lead.nome||'').trim().split(/\s+/)[0];
@@ -374,16 +391,31 @@ footer{padding:22px 0 30px;border-top:1px solid var(--line);font-size:13px;color
     dias.appendChild(l)}
 
   const form=document.getElementById('agenda'),err=document.getElementById('err');
+  // horários: aparecem depois que o dia é escolhido; os ocupados ficam apagados
+  const box=document.getElementById('slots-box'),slots=document.getElementById('slots'),sub=document.getElementById('slots-sub');
+  let ocupados={...CONFIG.ocupados};
+  if(CONFIG.disponibilidadeUrl){fetch(CONFIG.disponibilidadeUrl).then(r=>r.json()).then(j=>{ocupados=j||{};const d=form.querySelector('input[name=dia]:checked');d&&pinta(d)}).catch(()=>{})}
+  // ?demo=1 marca alguns horários como ocupados só para visualizar o efeito
+  if(/[?&]demo=1/.test(location.search)){[...dias.querySelectorAll('input')].forEach((d,i)=>{ocupados[d.value]=CONFIG.horarios.filter((h,k)=>(k*3+i*2)%5<2)})}
+  const pinta=dia=>{
+    const off=ocupados[dia.value]||[];
+    slots.innerHTML=CONFIG.horarios.map(h=>{const o=off.includes(h);
+      return '<label class="pick'+(o?' is-off':'')+'"><input type="radio" name="hora" value="'+h+'"'+(o?' disabled aria-label="'+h+', indisponível"':'')+'><span>'+h.replace(':00','h').replace(':','h')+'</span></label>'}).join('');
+    const livres=CONFIG.horarios.length-off.length;
+    sub.textContent=(livres?livres+(livres===1?' horário livre':' horários livres'):'Sem horários livres')+' em '+dia.dataset.label+'. Horário de Brasília.';
+    box.hidden=false;box.style.animation='none';void box.offsetWidth;box.style.animation='';
+  };
+  dias.addEventListener('change',e=>{if(e.target.name==='dia')pinta(e.target)});
   form.addEventListener('change',()=>{err.textContent=''});
   form.addEventListener('submit',e=>{
     e.preventDefault();
-    const dia=form.querySelector('input[name=dia]:checked'),per=form.querySelector('input[name=periodo]:checked');
-    if(!dia||!per){err.textContent=!dia?'Escolha um dia.':'Escolha um período.';return}
-    const pedido={...lead,dia:dia.value,periodo:per.value};
+    const dia=form.querySelector('input[name=dia]:checked'),per=form.querySelector('input[name=hora]:checked');
+    if(!dia||!per){err.textContent=!dia?'Escolha um dia.':'Escolha um horário.';return}
+    const pedido={...lead,dia:dia.value,hora:per.value};
     form.hidden=true;document.getElementById('intro').hidden=true;
     const done=document.getElementById('done');done.hidden=false;
     document.getElementById('done-t').textContent=(primeiro?primeiro+', pedido':'Pedido')+' de reunião recebido.';
-    document.getElementById('done-p').textContent='Preferência: '+dia.dataset.label+', '+(per.value==='tarde'?'à tarde':'de manhã')+'. Um especialista da Laquila confirma o horário exato pelo WhatsApp'+(lead.whatsapp?' '+lead.whatsapp:'')+'.';
+    document.getElementById('done-p').textContent='Preferência: '+dia.dataset.label+', às '+per.value.replace(':00','h').replace(':','h')+'. Um especialista da Laquila confirma a reunião pelo WhatsApp'+(lead.whatsapp?' '+lead.whatsapp:'')+'.';
     done.focus({preventScroll:true});window.scrollTo({top:0,behavior:'smooth'});
     if(CONFIG.envioUrl){fetch(CONFIG.envioUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pedido)}).catch(()=>{})}
   });
