@@ -76,6 +76,10 @@ h1 .free::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.04em;hei
 .sent{margin-top:28px;max-width:520px;border:1px solid rgba(233,180,76,.5);border-radius:var(--r);padding:24px;background:linear-gradient(140deg,rgba(233,180,76,.14),rgba(233,180,76,.02) 60%),var(--bg-2);display:grid;gap:14px}
 .sent h2{font:800 24px/1.15 var(--display);letter-spacing:-.02em}
 .sent p{color:var(--muted)}
+.sent .go{color:var(--ink);font-weight:600}
+.sent .go b{color:var(--gold-2);font-variant-numeric:tabular-nums}
+.stay{justify-self:center;background:none;border:0;padding:4px;color:var(--muted);font:500 14px/1 var(--text);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.stay:hover{color:var(--ink)}
 .sent .draft{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px}
 
 /* dossiê */
@@ -261,8 +265,10 @@ footer{padding:20px 0 96px;font-size:13px;color:var(--dim);text-align:center;bor
 
           <div class="sent" id="sent" hidden tabindex="-1">
             <h2 id="sent-t">Pronto. O dossiê é seu.</h2>
-            <p>Ele chega no WhatsApp que você informou. Enquanto isso, responda 7 perguntas e descubra se o seu escritório já tem perfil para instalar esse processo com os nossos especialistas.</p>
-            <a class="btn" href="../quiz/index.html">Fazer o diagnóstico em 1 minuto <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <p>Ele chega no WhatsApp que você informou. O próximo passo leva 1 minuto: um diagnóstico para saber se o seu escritório já tem perfil para instalar esse processo com os nossos especialistas.</p>
+            <p class="go" id="go-line" aria-live="polite">Abrindo o diagnóstico em <b id="go-n">5</b>…</p>
+            <a class="btn" href="../quiz/index.html" id="go-now">Ir para o diagnóstico agora <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <button class="stay" type="button" id="go-stay">Ficar nesta página</button>
             <p class="draft">Rascunho: o envio do material e o registro do contato ainda serão conectados ao WhatsApp e ao CRM da Laquila.</p>
           </div>
         </div>
@@ -441,6 +447,10 @@ footer{padding:20px 0 96px;font-size:13px;color:var(--dim);text-align:center;bor
     form.hidden=true;const s=document.getElementById('sent');s.hidden=false;
     document.getElementById('sent-t').textContent='Pronto, '+lead.nome.split(/\s+/)[0]+'. O dossiê é seu.';
     document.getElementById('bar').remove();s.focus({preventScroll:true});s.scrollIntoView({block:'center'});
+    // leva para o quiz em seguida; dá para ir na hora ou ficar
+    let n=5;const gn=document.getElementById('go-n'),gl=document.getElementById('go-line'),st=document.getElementById('go-stay');
+    const id=setInterval(()=>{n--;gn.textContent=n;if(n<=0){clearInterval(id);location.assign('../quiz/index.html')}},1000);
+    st.addEventListener('click',()=>{clearInterval(id);gl.textContent='Quando quiser, é só tocar no botão acima.';st.remove()});
   });
   document.querySelectorAll('[data-cta]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{if(!form.hidden)nome.focus({preventScroll:true})},500)));
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diagnóstico do escritório | Grupo Laquila</title>
-<meta name="description" content="Responda 7 perguntas rápidas e descubra qual é o próximo passo de marketing e vendas para o seu escritório de advocacia.">
+<meta name="description" content="Responda 8 perguntas rápidas e descubra qual é o próximo passo de marketing e vendas para o seu escritório de advocacia.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0a0b0d">
@@ -103,6 +103,12 @@ footer{font-size:13px;color:var(--dim);text-align:center}
 main{align-self:center}
 @media (max-width:640px){.trust{gap:10px}.trust li{padding:16px 8px 14px}.trust span{font-size:13px}}
 html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
+.field textarea{width:100%;min-height:118px;padding:14px 16px;border-radius:var(--r-sm);border:1px solid var(--line-2);background:#0d0f12;color:var(--ink);font:400 16.5px/1.5 var(--text);resize:vertical;transition:border-color .2s,box-shadow .2s}
+.field textarea::placeholder{color:var(--dim)}
+.field textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(233,180,76,.18)}
+.skip{background:none;border:0;padding:6px 2px;color:var(--muted);font:500 14.5px/1 var(--text);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.skip:hover{color:var(--ink)}
+@media (max-width:640px){.row .skip{width:100%;text-align:center;padding:10px}}
 </style>
 </head>
 <body>
@@ -111,7 +117,7 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
 
   <main>
     <div class="intro" id="intro">
-      <span class="pill">Diagnóstico em 7 perguntas · menos de 1 minuto</span>
+      <span class="pill">Diagnóstico em 8 perguntas · cerca de 1 minuto</span>
       <h1>Descubra se o seu escritório está pronto para o marketing e o comercial que fecham <span>mais de 1.000 contratos por mês.</span></h1>
       <p>É o processo que roda todos os dias na Laquila Advogados e mantém esse número há mais de 30 meses consecutivos. Responda e veja o caminho indicado para o seu escritório.</p>
     </div>
@@ -119,7 +125,7 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
     <section class="card" aria-live="polite">
       <div class="top" id="top">
         <div class="bar" aria-hidden="true"><i id="bar"></i></div>
-        <span class="count">Passo <b id="n">1</b> de 7</span>
+        <span class="count">Passo <b id="n">1</b> de 8</span>
       </div>
 
       <form id="quiz" novalidate>
@@ -178,6 +184,14 @@ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
             <label class="opt"><input type="radio" name="gargalo" value="sem-numeros"><span>Invisto em anúncio e não sei o retorno</span></label>
           </div>
           <p class="err" role="alert"></p>
+        </div>
+
+        <div class="step" data-key="dor">
+          <h2><label for="q-dor">Qual a maior dor que você enfrenta no seu escritório hoje?</label></h2>
+          <p class="hint">Opcional. Conte com as suas palavras; isso ajuda o especialista a chegar preparado.</p>
+          <div class="field"><textarea id="q-dor" name="dor" rows="4" maxlength="600" placeholder="Escreva aqui, se quiser"></textarea></div>
+          <p class="err" role="alert"></p>
+          <div class="row"><button class="btn" type="button" data-next>Continuar <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button><button class="skip" type="button" data-skip>Pular esta pergunta</button></div>
         </div>
 
         <div class="step" data-key="faturamento" role="radiogroup" aria-labelledby="h-fat">
@@ -252,19 +266,21 @@ paginaAgendar:'agendar.html',    // para onde vai quem se qualifica
   const show=(i,focus=true)=>{
     cur=i;steps.forEach((s,k)=>s.classList.toggle('is-on',k===i));
     n.textContent=i+1;bar.style.width=(i/steps.length*100)+'%';back.hidden=i===0;
-    if(focus){const f=steps[i].querySelector('input:checked,input');f&&f.focus({preventScroll:true})}
+    if(focus){const f=steps[i].querySelector('input:checked,input,textarea');f&&f.focus({preventScroll:true})}
   };
   const fail=(step,msg)=>{step.querySelector('.err').textContent=msg;const inp=step.querySelector('.field input');inp&&inp.setAttribute('aria-invalid','true')};
   const advance=()=>{
-    const step=steps[cur],key=step.dataset.key,inp=step.querySelector('.field input');
-    if(inp){const msg=checks[key](inp.value);if(msg){fail(step,msg);inp.focus();return}
+    const step=steps[cur],key=step.dataset.key,inp=step.querySelector('.field input'),ta=step.querySelector('textarea');
+    if(ta){answers[key]=ta.value.trim()} // pergunta aberta e opcional
+    else if(inp){const msg=checks[key](inp.value);if(msg){fail(step,msg);inp.focus();return}
       inp.setAttribute('aria-invalid','false');answers[key]=inp.value.trim()}
     else{const c=step.querySelector('input:checked');if(!c){fail(step,'Escolha uma opção para continuar.');return}answers[key]=c.value}
     step.querySelector('.err').textContent='';
     cur<steps.length-1?show(cur+1):finish();
   };
   form.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',advance));
-  form.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(e.target.matches('.field input'))advance()}});
+  form.querySelectorAll('[data-skip]').forEach(b=>b.addEventListener('click',()=>{const t=steps[cur].querySelector('textarea');if(t)t.value='';advance()}));
+  form.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.target.matches('textarea')){e.preventDefault();if(e.target.matches('.field input'))advance()}});
   form.addEventListener('submit',e=>e.preventDefault());
   form.querySelectorAll('.opt input').forEach(r=>r.addEventListener('click',()=>setTimeout(advance,200)));
   back.addEventListener('click',()=>show(cur-1));
@@ -293,7 +309,10 @@ paginaAgendar:'agendar.html',    // para onde vai quem se qualifica
     // Envio ao CRM: só acontece quando CONFIG.envioUrl estiver preenchido.
     if(CONFIG.envioUrl){fetch(CONFIG.envioUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(answers)}).catch(()=>{})}
   };
-  show(0,false);
+  let ini=0;
+  try{const v=JSON.parse(sessionStorage.getItem('lql-isca')||'null');
+    if(v&&!checks.nome(v.nome||'')&&!checks.whatsapp(v.whatsapp||'')){form.nome.value=v.nome;form.whatsapp.value=v.whatsapp;answers.nome=v.nome.trim();answers.whatsapp=v.whatsapp;answers.origem=v.origem||'isca';ini=2}}catch(e){}
+  show(ini,false);
 })();
 </script>
 </body>
